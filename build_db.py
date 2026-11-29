@@ -204,6 +204,9 @@ if dp:
     # names searched as Estonians (the list also holds Latvian, Lithuanian and German players since 29 Nov 2026)
     _est = [x[0] for x in _ds['names'] if len(x) < 4 or x[3] == 'EST']
     DP_EE = {ph(n) for n in _est} | {ph(' '.join(n.split()[::-1])) for n in _est}
+    DP_CCN = {}   # searched name -> its country, for matches where DigitalPool shows no flag
+    for x in _ds['names']:
+        if len(x) >= 4: DP_CCN[ph(x[0])] = DP_CCN[ph(' '.join(x[0].split()[::-1]))] = x[3]
     def _pname(i): v = P.get(i); return ph(f"{v[1]} {v[0]}") if v else ''
     _seen = {}
     for m in d['matches']:
@@ -217,7 +220,9 @@ if dp:
         pid = DP_IDS.setdefault(key, str(DP_P + len(DP_IDS)))
         if pid not in P:
             w = name.split(); f = (flag or '').strip()
-            cc = 'EST' if key in DP_EE else (DP_CC.get(f.lower()) or (cc3(f) if len(f) in (2, 3) else '?'))
+            cc = DP_CC.get(f.lower()) or (cc3(f) if len(f) in (2, 3) else '?')
+            if key in DP_EE: cc = 'EST'
+            elif cc in ('?', ''): cc = DP_CCN.get(key, '?')
             P[pid] = [w[-1], ' '.join(w[:-1]), cc, '', None, 'm']
         return pid
     dp_n = dp_dup = 0
