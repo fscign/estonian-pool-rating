@@ -201,7 +201,9 @@ dp = load('data/digitalpool_raw.json.gz')
 if dp:
     import json as _json
     _ds = _json.load(open('data/digitalpool_search.json', encoding='utf-8')) if os.path.exists('data/digitalpool_search.json') else {'names': []}
-    DP_EE = {ph(n) for n, _f, _l in _ds['names']} | {ph(' '.join(n.split()[::-1])) for n, _f, _l in _ds['names']}
+    # names searched as Estonians (the list also holds Latvian, Lithuanian and German players since 29 Nov 2026)
+    _est = [x[0] for x in _ds['names'] if len(x) < 4 or x[3] == 'EST']
+    DP_EE = {ph(n) for n in _est} | {ph(' '.join(n.split()[::-1])) for n in _est}
     def _pname(i): v = P.get(i); return ph(f"{v[1]} {v[0]}") if v else ''
     _seen = {}
     for m in d['matches']:
