@@ -204,6 +204,7 @@ if dp:
     # names searched as Estonians (the list also holds Latvian, Lithuanian and German players since 29 Nov 2026)
     _est = [x[0] for x in _ds['names'] if len(x) < 4 or x[3] == 'EST']
     DP_EE = {ph(n) for n in _est} | {ph(' '.join(n.split()[::-1])) for n in _est}
+    DP_BALTIC_FLAGS = {'ee', 'est', 'estonia', 'lv', 'lat', 'latvia', 'lt', 'ltu', 'lit', 'lithuania'}
     DP_CCN = {}   # searched name -> its country, for matches where DigitalPool shows no flag
     for x in _ds['names']:
         if len(x) >= 4: DP_CCN[ph(x[0])] = DP_CCN[ph(' '.join(x[0].split()[::-1]))] = x[3]
@@ -234,6 +235,9 @@ if dp:
         name, start, gtype, ttype, vname, vcc, is_test, hc = t[:8]; slug = t[8] if len(t) > 8 else ''
         if is_test or DP_TEST.search((name or '').strip()) or gtype not in DP_GAME or ttype == 'chip' or not start: continue
         if re.search(r'scotch|doubles|team|world cup of pool', name or '', re.I): continue
+        # only tournaments with an Estonian, Latvian or Lithuanian player (the file also holds German players' events)
+        _bal = lambda n, f: (f or '').strip().lower() in DP_BALTIC_FLAGS or DP_CCN.get(ph(n or '')) in ('EST', 'LAT', 'LIT') or ph(n or '') in DP_EE
+        if not any(_bal(m[3], m[4]) or _bal(m[8], m[9]) for _, m in ms): continue
         sd = datetime.date.fromisoformat(start)
         tid = DP_T + int(tk); added = False
         for mid, m in sorted(ms):
