@@ -1,0 +1,39 @@
+name: Monthly data check
+on:
+  schedule:
+    - cron: '47 6 1 * *'   # 1st of every month 06:47 UTC; off the full hour, after the daily update
+  workflow_dispatch:
+    inputs:
+      month:
+        description: 'Month to check, e.g. 2026-11 (empty = last month)'
+        required: false
+        default: ''
+permissions:
+  issues: write
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: pip install numpy requests beautifulsoup4 lxml
+      - name: Get the raw data from fscign/pool-data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: sh get_data.sh
+      - name: Rebuild the database and the rating
+        run: python3 -I build_db.py > build_log.txt 2>&1 && python3 -I rate.py > rate_log.txt
+      - name: Run the checks
+        env:
+          MONTH: ${{ github.event.inputs.month }}
+        run: python3 -I monthly_check.py
+      - name: Open the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat monthly_report.md >> "$GITHUB_STEP_SUMMARY"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat monthly_title.txt)" --body-file monthly_report.md
