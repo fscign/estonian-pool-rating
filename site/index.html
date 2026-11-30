@@ -8,7 +8,8 @@
 <meta property="og:description" content="Eesti piljardimängijate reiting. Uuendatakse iga päev. / Rating of Estonian pool players. Updated every day.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fff'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='29' text-anchor='middle' fill='%23111'%3E8%3C/text%3E%3C/svg%3E">
-<style>[hidden]{display:none!important}</style>
+<style>[hidden]{display:none!important}
+</style>
 <title>Estonian Pool Rating</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -348,6 +349,32 @@ html,body{margin:0}
   .controls:has(#club) input[type=search],.controls:has(#club) select{width:100%;min-width:0;font-size:16px;padding-top:6px;padding-bottom:6px}
   .controls:has(#club) .inline{display:flex;gap:6px;min-width:0}
 }
+
+/* design update 30 Nov 2026: rating bars, sentence case labels, phone columns */
+/* 1. the rating is the hero: condensed figures and a bar on the 400 to 850 scale */
+html:root table.rank td.rt{white-space:nowrap;width:1%;padding-left:18px}
+html:root table.rank td.rt b{font-family:var(--f-display);font-size:21px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;display:inline-block;min-width:3ch;text-align:right}
+.rbar{display:inline-block;width:120px;height:6px;background:var(--line);vertical-align:middle;margin-right:12px;position:relative}
+.rbar i{position:absolute;left:0;top:0;bottom:0;background:var(--accent)}
+.pv .rbar i{opacity:.45}
+html:root table.rank th:nth-child(3){width:14em}
+html:root table.rank td.ch12,html:root table.rank th.ch12{padding-left:14px}
+@media (max-width:600px){
+  .rbar{width:48px;margin-right:8px} html:root table.rank td.rt b{font-size:19px}
+  html:root table.rank{min-width:0}
+  html:root table.rank th:nth-child(n+5),html:root table.rank td:nth-child(n+5){display:none}
+  html:root table.rank{width:100%} html:root table.rank th:nth-child(1){width:2.2em} html:root table.rank th:nth-child(3){width:6.6em} html:root table.rank th:nth-child(4){width:3.2em}
+  html:root table.rank td,html:root table.rank th{padding-left:4px;padding-right:4px}
+  .rbar{width:36px;margin-right:6px}
+  html:root table.rank td.rt{padding-left:4px}
+}
+.ch12{display:table-cell}
+/* 3. sentence case labels */
+.controls label,.controls .clabel,th,.pinhead td,.ffilt .flab,.medcard .k,.big .k,.oppx .k,.stat .k,.h2h .k{text-transform:none;letter-spacing:0;font-size:13px}
+th{color:var(--fg);font-weight:600}
+.mv h3{text-transform:none;letter-spacing:0;font-size:19px;color:var(--fg)}
+@media (max-width:370px){.rbar{display:none}}
+.rkline{color:var(--muted);font-size:13px;margin:0 0 10px}
 </style>
 </head>
 <body>
@@ -595,7 +622,8 @@ const LGS=['ML','EL','TL','RL'], LGN={ML:'Meistriliiga',EL:'Esiliiga',TL:'Teine 
 function ranking(){
   const presets=['0','200','500','1000'];
   $('#app').innerHTML=`
-  <h1 class="rk-title">${t('rTitle')}</h1>
+  <h1 class="rk-title" hidden>${t('rTitle')}</h1>
+  <p class="rkline" id="rkcount">&nbsp;</p>
   <div class="controls">
     <label>${t('findPlayer')}<input id="q" type="search" placeholder="${t('playerName')}" value="${esc(RS.q)}"></label>
     <label>${t('playedWithin')}<select id="act">
@@ -609,7 +637,7 @@ function ranking(){
   </div>
   <div class="tablebox"><table class="rank"><thead><tr>
     <th class="num">#</th><th class="sort" data-s="name">${t('thPlayer')}</th><th class="sort num" data-s="r">${t('thRating')}</th>
-    <th class="sort num hide-s" data-s="ch">${t('th12')}</th><th class="sort num hide-s" data-s="racks">${t('thRacks')}</th>
+    <th class="sort num ch12" data-s="ch">${t('th12')}</th><th class="sort num hide-s" data-s="racks">${t('thRacks')}</th>
     <th class="sort num" data-s="n">${t('thMatches')}</th><th class="sort hide-s" data-s="lp">${t('thLast')}</th></tr></thead>
     <tbody id="rk"></tbody></table></div>
   <div class="more" id="more"></div>
@@ -650,6 +678,7 @@ function drawRank(){
   if(q) rows=rows.filter(p=>sfold(p.first+' '+p.last).includes(q));
   const k={r:p=>p.rs,name:p=>p.last+' '+p.first,racks:p=>p.racks,n:p=>p.n,lp:p=>p.last_played,ch:p=>p.ch??-1e9}[RS.sort];
   rows.sort((a,b)=>{const x=k(a),y=k(b);return (x<y?-1:x>y?1:0)*RS.dir});
+  {const c=document.getElementById('rkcount'); if(c) c.textContent=num(rows.length)+(LANG==='et'?' mängijat · uuendatud ':' players · updated ')+fmtD(isoToNum(GEN));}
   document.querySelectorAll('th.sort').forEach(th=>th.textContent=th.dataset.label+(th.dataset.s===RS.sort?(RS.dir>0?' ▲':' ▼'):''));
   const all=Object.values(PL).filter(p=>okP(p)&&isoToNum(p.last_played)>=cut&&p.racks>=minM);
   const inList=new Set(all.map(p=>p.id));
@@ -658,8 +687,8 @@ function drawRank(){
   const row=(p,cls,rk)=>`<tr class="${cls}">
     <td class="num rank">${rk}</td>
     <td>${starBtn(p.id)}${plink(p.id)}${cc(p.cc)}</td>
-    <td class="num rt${p.racks<200?' pv':''}"${p.racks<200?` title="${t('provTip')}"`:''}>${p.r}${p.racks<200?'<sup>?</sup>':''}</td>
-    <td class="num hide-s ${p.ch>0?'up':p.ch<0?'down':''}">${p.ch==null?'<span class="muted">–</span>':(p.ch>0?'+':'')+p.ch}</td>
+    <td class="num rt${p.racks<200?' pv':''}"${p.racks<200?` title="${t('provTip')}"`:''}><span class="rbar" aria-hidden="true"><i style="width:${Math.max(2,Math.min(100,(p.r-400)/4.5)).toFixed(1)}%"></i></span><b>${p.r}</b>${p.racks<200?'<sup>?</sup>':''}</td>
+    <td class="num ch12 ${p.ch>0?'up':p.ch<0?'down':''}">${p.ch==null?'<span class="muted">–</span>':(p.ch>0?'+':'')+p.ch}</td>
     <td class="num hide-s">${num(p.racks)}</td>
     <td class="num">${p.n}</td>
     <td class="hide-s muted">${fmtD(isoToNum(p.last_played))}</td></tr>`;
