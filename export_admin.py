@@ -20,7 +20,7 @@ for src, sid, pid, name in db.execute('SELECT source, source_id, player_id, name
     if src == 'cuescore': prof[pid]['cs'].append([sid, name])
     else:
         lv = LV.get(sid)
-        prof[pid]['ts'].append([sid, name, f'{lv[1]} {lv[0]}' if lv else ''])
+        prof[pid]['ts'].append([sid, name, f'{lv[1]} {lv[0]}' if lv else '', {'epbf': 'EPBF', 'wnt': 'WNT', 'digitalpool': 'DigitalPool', 'pbs': 'PBS'}.get(src, 'TS')])
 EST = {pid for (pid,) in db.execute('SELECT id FROM players WHERE shown=1')}
 NEAR = set(EST)
 for a, b in db.execute('SELECT player_a, player_b FROM matches'):

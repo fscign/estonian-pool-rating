@@ -217,7 +217,7 @@ function names() {
       <label class="m"><input type="checkbox" id="ehof" checked> also in Hall of Fame (<span id="ehofn">${hofCount(shown(p))}</span> places)</label>
       <button class="b p" data-nsave="${p.id}">OK</button><button class="b" data-cancel>Cancel</button></div></td></tr>`;
     return `<tr class="${pend ? 'pend' : ''}"><td><a href="${SITE}#p${p.id}" target="_blank">${esc(shown(p))}</a> ${o ? '<span class="tag" title="' + esc(o.note || '') + '">set by you</span>' : ''}<div class="m">${p.id} · ${p.country || ''} · ${p.matches || 0} matches${REVIEW.has(String(p.id)) ? ' · <b>to decide</b>' : ''}</div></td>
-      <td>${p.ts.map(x => `<div class="${fold(x[1]) !== fold(shown(p)) ? 'diff' : ''}">${esc(x[1])} <span class="m">${x[0]}</span></div>`).join('') || '<span class="m">-</span>'}</td>
+      <td>${p.ts.map(x => `<div class="${fold(x[1]) !== fold(shown(p)) ? 'diff' : ''}">${esc(x[1])} <span class="m">${x[3] && x[3] !== 'TS' ? x[3] + ' ' : ''}${x[0]}</span></div>`).join('') || '<span class="m">-</span>'}</td>
       <td>${p.ts.map(x => `<div class="${x[2] && x[2] !== shown(p) ? 'diff' : ''}">${esc(x[2] || '-')}</div>`).join('') || '<span class="m">-</span>'}</td>
       <td>${p.cs.map(x => `<div class="${fold(x[1]) !== fold(shown(p)) ? 'diff' : ''}">${esc(x[1])} <span class="m">${x[0]}</span></div>`).join('') || '<span class="m">-</span>'}</td>
       <td><button class="b" data-nedit="${p.id}">Change</button>${o ? ` <button class="b" data-nauto="${p.id}" title="Remove your spelling; the site picks the name automatically again">Auto</button>` : ''}</td></tr>`;
@@ -352,7 +352,7 @@ document.addEventListener('click', e => {
 let PROF = null;
 function profIndex() {
   if (PROF) return PROF; PROF = {};
-  for (const p of D.players) { for (const x of p.ts) PROF[x[0]] = [p, 'Tournament Service', x[1]]; for (const x of p.cs) PROF[x[0]] = [p, 'CueScore', x[1]]; }
+  for (const p of D.players) { for (const x of p.ts) PROF[x[0]] = [p, x[3] && x[3] !== 'TS' ? x[3] : 'Tournament Service', x[1]]; for (const x of p.cs) PROF[x[0]] = [p, 'CueScore', x[1]]; }
   return PROF;
 }
 function profLine(id) {
@@ -365,7 +365,7 @@ function pcard(p, which) {
   if (!p) return `<div class="card"><input id="m${which}" placeholder="Search player ${which} (name or id)" style="width:100%"><div class="pick" id="pk${which}"></div></div>`;
   return `<div class="card"><div class="bar" style="justify-content:space-between"><b>${which}: ${esc(shown(p))}</b><button class="b" data-mclear="${which}">Change</button></div>
     <div class="m">id ${p.id} · ${p.country || '?'} · ${p.city || ''} · ${p.matches || 0} matches · ${p.since || ''} to ${p.last_match || ''}${p.rating ? ' · rating ' + p.rating : ''}</div>
-    ${[...p.ts.map(x => ['TS', x[0], x[1]]), ...p.cs.map(x => ['CS', x[0], x[1]])].map(x => `<div class="m">${x[0]} ${x[1]}: ${esc(x[2])}${String(x[1]) !== String(p.id) && p.ts.length + p.cs.length > 1 ? ` <button class="b" data-msplit="${p.id}|${x[1]}" title="This profile is a different person: never merge it with ${esc(shown(p))}">Split off</button>` : ''}</div>`).join('')}
+    ${[...p.ts.map(x => [x[3] || 'TS', x[0], x[1]]), ...p.cs.map(x => ['CS', x[0], x[1]])].map(x => `<div class="m">${x[0]} ${x[1]}: ${esc(x[2])}${String(x[1]) !== String(p.id) && p.ts.length + p.cs.length > 1 ? ` <button class="b" data-msplit="${p.id}|${x[1]}" title="This profile is a different person: never merge it with ${esc(shown(p))}">Split off</button>` : ''}</div>`).join('')}
     <div style="margin-top:4px"><a href="${SITE}#p${p.id}" target="_blank">profile on our site</a></div></div>`;
 }
 function merge() {
@@ -501,7 +501,7 @@ function estonians() {
   <h3>Add a player</h3>
   <div class="bar"><input id="eq" placeholder="Search a player who is not shown now (name or id)" value="${esc(ST.eq)}" style="flex:1;min-width:200px"></div>
   ${q.length >= 2 ? `<div class="tw"><table><tr><th>Player</th><th>Flag</th><th>Matches</th><th></th></tr>
-  ${cand.map(p => `<tr><td>${esc(shown(p))}<div class="m">${p.id}${p.cs.length ? ' · CueScore ' + p.cs.map(x => x[0]).join(', ') : ''}${p.ts.length ? ' · TS ' + p.ts.map(x => x[0]).join(', ') : ''}</div></td>
+  ${cand.map(p => `<tr><td>${esc(shown(p))}<div class="m">${p.id}${p.cs.length ? ' · CueScore ' + p.cs.map(x => x[0]).join(', ') : ''}${p.ts.length ? ' · ' + p.ts.map(x => (x[3] || 'TS') + ' ' + x[0]).join(', ') : ''}</div></td>
     <td class="m">${esc(p.country || '-')}</td><td class="m">${p.matches || 0}</td>
     <td>${set.has(String(prof(p))) ? '<span class="tag">added</span>' : `<button class="b p" data-eadd="${p.id}">Show as Estonian</button>`}</td></tr>`).join('') || '<tr><td colspan="4" class="m">No player found who is not shown already.</td></tr>'}</table></div>` : '<p class="m">Type at least 2 letters.</p>'}`;
   $('#eq').oninput = e => { ST.eq = e.target.value; keepFocus(estonians); };
