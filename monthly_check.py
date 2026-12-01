@@ -8,7 +8,7 @@ Optional monthly_ignore.json: {"pairs": [[id1, id2], ...], "tournaments": [id, .
 """
 import collections, datetime, json, math, os, re, sqlite3, unicodedata
 
-SITE = os.environ.get('SITE', 'https://estonian-pool-rating.pages.dev/')
+SITE = os.environ.get('SITE', 'https://ee.poolrating.eu/')
 DB = sqlite3.connect('ee_pool.sqlite')
 q = lambda s, *a: DB.execute(s, a).fetchall()
 
