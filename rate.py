@@ -205,6 +205,17 @@ for n, k in enumerate(known):
     if n == 0 or n == len(known) - 1: continue
     a, b, c = _raw[known[n - 1]], _raw[k], _raw[known[n + 1]]
     if (b - a) * (b - c) > 0 and abs(b - (a + c) / 2) > 3: snap[k] = snap[k][:3] + ((a + c) / 2,) + snap[k][4:]
+# months with too few reference players (the first years): chain them to the neighbouring month instead of copying its correction.
+# Players with a rating in both months should, on average (median), keep their rating from one month to the next.
+# Copying the correction gave a jump of about 470 points in Sept 2012 once the FargoRate blend was on (Aleksandrs 1 Dec 2026).
+def _chain(k, j):
+    both = snap[k][2] & snap[j][2]
+    if both.sum() < 5: return snap[j][3]
+    return snap[j][3] + float(np.median(snap[j][1][both] - snap[k][1][both]))
+if known:
+    for k in range(known[0] - 1, -1, -1): snap[k] = snap[k][:3] + (_chain(k, k + 1),) + snap[k][4:]
+    for k in range(known[-1] + 1, len(snap)):
+        if snap[k][3] is None: snap[k] = snap[k][:3] + (_chain(k, k - 1),) + snap[k][4:]
 # the current month is today's rating itself, so the chart always ends at the number shown on the player page
 snap[-1] = (snap[-1][0], r.copy(), snap[-1][2], 0.0, snap[-1][4])
 rows = 0
