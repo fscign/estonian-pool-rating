@@ -376,6 +376,7 @@ th{color:var(--fg);font-weight:600}
 @media (max-width:370px){.rbar{display:none}}
 .rkline{color:var(--muted);font-size:13px;margin:0 0 10px}
 .hcpcard{margin-top:12px}.hcp{text-align:center}.hcp h2{margin:0 0 4px;font-size:18px}.hcp>.s{margin:0}.hcprow{display:flex;gap:8px 18px;margin-top:8px;justify-content:center;flex-wrap:wrap;align-items:center}.hcp input[type=number]{width:3.6em;padding:4px 6px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}.hcpres{font-size:20px;margin:10px 0 4px}
+.stp{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.stp button{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:20px;line-height:1;cursor:pointer;touch-action:manipulation}.stp button:active{background:var(--line)}.hcp .stp input[type=number]{width:3em;height:36px;text-align:center;-moz-appearance:textfield}.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 </style>
 </head>
 <body>
@@ -950,17 +951,23 @@ function hcpCalc(a,b,p){
   // chance that player 1 wins x racks before player 2 wins y: sum over k = racks player 2 wins first
   const race2=(x,y)=>{let s=0,c=1;for(let k=0;k<y;k++){if(k>0)c=c*(x-1+k)/k;s+=c*Math.pow(p,x)*Math.pow(1-p,k)}return s};
   const win=(ha,hb)=>race2(n-ha,n-hb);
-  if(!HH.h||HH.h.n!==n||HH.h.a!==a||HH.h.b!==b){   // new pair or race: start from the fair handicap
+  if(!HH.h||HH.h.n!==n||HH.h.a!==a||HH.h.b!==b){   // new pair: start from the fair handicap; new race: keep what was typed
     let best=[0,0];
     for(let h=0;h<n;h++){ for(const c of [[0,h],[h,0]]) if(Math.abs(win(...c)-0.5)<Math.abs(win(...best)-0.5)) best=c }
-    HH.h={a,b,n,ha:best[0],hb:best[1],fair:best} }
+    const same=HH.h&&HH.h.a===a&&HH.h.b===b;
+    HH.h={a,b,n,ha:same?HH.h.ha:best[0],hb:same?HH.h.hb:best[1],fair:best} }
   const ha=Math.min(n-1,Math.max(0,HH.h.ha|0)), hb=Math.min(n-1,Math.max(0,HH.h.hb|0)), cA=win(ha,hb);
   const pct=x=>x>=0.995?'>99':x<=0.005?'<1':Math.round(x*100), f=HH.h.fair, fw=f[0]?a:b, fh=f[0]||f[1];
-  const box=(id,v)=>`<input id="${id}" type="number" min="0" max="${n-1}" value="${v}">`;
-  return `<div class="hcp"><h2>${t('hcpTitle')}</h2><p class="s">${t('hcpLede')}</p><div class="hcprow"><label>${t('hcpRace')} <input id="hrace" type="number" min="2" max="25" value="${n}"></label></div>
+  const step=(id,v,mn,mx)=>`<span class="stp"><button type="button" data-stp="${id}" data-d="-1" aria-label="-1">−</button><input id="${id}" type="number" inputmode="numeric" min="${mn}" max="${mx}" value="${v}"><button type="button" data-stp="${id}" data-d="1" aria-label="+1">+</button></span>`;
+  const box=(id,v)=>step(id,v,0,n-1);
+  return `<div class="hcp"><h2>${t('hcpTitle')}</h2><p class="s">${t('hcpLede')}</p><div class="hcprow"><label>${t('hcpRace')} ${step('hrace',n,2,25)}</label></div>
     <div class="hcprow"><label>${t('hcpOf',esc(pname(a)))} ${box('hha',ha)}</label><label>${t('hcpOf',esc(pname(b)))} ${box('hhb',hb)}</label></div>
     <p class="hcpres"><b>${pct(cA)}%</b> : <b>${pct(1-cA)}%</b></p>
     </div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-stp]'); if(!b)return;
+  const i=document.getElementById(b.dataset.stp); if(!i)return;
+  const v=Math.max(+i.min,Math.min(+i.max,(+i.value||0)+(+b.dataset.d)));
+  if(v!==+i.value){i.value=v; i.dispatchEvent(new Event('change',{bubbles:true}))}});
 document.addEventListener('change',e=>{
   if(e.target.id==='hrace'){HH.race=+e.target.value||10;drawHH()}
   else if(e.target.id==='hha'&&HH.h){HH.h.ha=Math.max(0,+e.target.value||0);drawHH()}
