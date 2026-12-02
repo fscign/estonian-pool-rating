@@ -856,7 +856,7 @@ function h2hPage(a,b){
       else if(e.key==='Escape'){$(inp).blur()}};
   };
   picker('#ha','#hal','a',()=>everyone);
-  picker('#hb','#hbl','b',()=>{if(!HH.a)return everyone; const op=oppList(HH.a).map(([o,n])=>[+o,n]), seen=new Set(op.map(x=>x[0]));   // ids as numbers, or opponents show twice return op.concat(everyone.filter(x=>!seen.has(x[0])&&x[0]!==HH.a))});   // any player, earlier opponents first (Aleksandrs 2 Dec 2026)
+  picker('#hb','#hbl','b',()=>{if(!HH.a)return everyone; const op=oppList(HH.a).map(([o,n])=>[+o,n]), seen=new Set(op.map(x=>x[0])); /* ids as numbers, or opponents show twice */ return op.concat(everyone.filter(x=>!seen.has(x[0])&&x[0]!==HH.a))});   // any player, earlier opponents first (Aleksandrs 2 Dec 2026)
   $('#hswap').onclick=()=>{[HH.a,HH.b]=[HH.b,HH.a];sync()};
   const sync=()=>{$('#ha').value=HH.a?pname(HH.a):'';$('#hb').value=HH.b?pname(HH.b):'';
     const want=HH.a&&HH.b?`#h2h-${HH.a}-${HH.b}`:'#h2h'; if(location.hash!==want) try{history.replaceState(null,'',want)}catch(e){}
