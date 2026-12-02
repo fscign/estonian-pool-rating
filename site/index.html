@@ -960,7 +960,7 @@ function hcpCalc(a,b,p){
   return `<div class="hcp"><h2>${t('hcpTitle')}</h2><p class="s">${t('hcpLede')}</p><div class="hcprow"><label>${t('hcpRace')} <input id="hrace" type="number" min="2" max="25" value="${n}"></label></div>
     <div class="hcprow"><label>${t('hcpOf',esc(pname(a)))} ${box('hha',ha)}</label><label>${t('hcpOf',esc(pname(b)))} ${box('hhb',hb)}</label></div>
     <p class="hcpres"><b>${pct(cA)}%</b> : <b>${pct(1-cA)}%</b></p>
-    <p class="s">${t('hcpExplain',esc(pname(a)),n-ha,esc(pname(b)),n-hb)} ${fh?t('hcpFair',esc(pname(fw)),fh):t('hcpEven')}</p></div>`}
+    </div>`}
 document.addEventListener('change',e=>{
   if(e.target.id==='hrace'){HH.race=+e.target.value||10;drawHH()}
   else if(e.target.id==='hha'&&HH.h){HH.h.ha=Math.max(0,+e.target.value||0);drawHH()}
