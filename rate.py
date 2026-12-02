@@ -218,8 +218,33 @@ if known:
         if snap[k][3] is None: snap[k] = snap[k][:3] + (_chain(k, k - 1),) + snap[k][4:]
 # the current month is today's rating itself, so the chart always ends at the number shown on the player page
 snap[-1] = (snap[-1][0], r.copy(), snap[-1][2], 0.0, snap[-1][4])
+# Line every month up with the next one, from today backwards: players who did not play in the next month should, on average
+# (median), keep their rating. Months whose correction was computed from only a few reference players otherwise moved the whole
+# field up and down together (Aug 2021: everyone +38, then -18; Aleksandrs 2 Dec 2026).
+for k in range(len(snap)):
+    if snap[k][3] is None: snap[k] = snap[k][:3] + ((snap[min(known, key=lambda q: abs(q - k))][3] if known else 0.0),) + snap[k][4:]
+def _mend(mon):
+    yy, mm = int(mon[:4]), int(mon[5:])
+    return (datetime.date(yy + (mm == 12), mm % 12 + 1, 1) - datetime.timedelta(days=1)).toordinal()
+_ref_corr = [x[3] for x in snap]   # long-term level from the reference players (kept, see below)
+for k in range(len(snap) - 2, -1, -1):
+    m0, r0, rec0, c0, n0 = snap[k]; m1, r1, rec1, c1, n1 = snap[k + 1]
+    lo, hi = _mend(m0), min(_mend(m1), TODAY.toordinal())
+    played = np.zeros(N, bool); w = (dates > lo) & (dates <= hi); played[A[w]] = True; played[B[w]] = True
+    idle = rec0 & rec1 & ~played
+    if idle.sum() >= 8:
+        c0 = float(np.median((r1[idle] + c1) - r0[idle]))
+    snap[k] = (m0, r0, rec0, c0, n0)
+# The month-to-month chain keeps short-term steps right but can slowly drift over many years; keep the long-term level of the
+# reference-player correction: add the difference between the two, smoothed over 2 years (25 months, median).
+_diff = [a - x[3] for a, x in zip(_ref_corr, snap)]
+for k in range(len(snap) - 1):
+    w = _diff[max(0, k - 12):k + 13]
+    snap[k] = snap[k][:3] + (snap[k][3] + float(np.median(w)),) + snap[k][4:]
+HIST_FROM = '2012-03'   # before this there are too few players to line the months up
 rows = 0
 for k, (mon, rrm, rec, corr, nref) in enumerate(snap):
+    if mon < HIST_FROM: continue
     if corr is None: corr = snap[min(known, key=lambda q: abs(q - k))][3] if known else 0.0
     for i in np.where(rec)[0]:
         db.execute('INSERT INTO rating_history VALUES(?,?,?)', (pids[i], mon, round(float(rrm[i] + corr + offset))))
