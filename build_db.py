@@ -461,6 +461,37 @@ NAME_REVIEW = []   # Latvian TS name differs in more than letters from the Engli
 for ids in LATE_MERGES: union(ids)
 C = lambda k: find(k)
 
+# Foreign players split over sites (EPBF, Matchroom, PBS, DigitalPool, CueScore) because of a different or missing country
+# code (GRE / GRC, '?', a wrong CueScore flag): same full name and never played each other = one player. Estonian, Latvian
+# and Lithuanian players are not touched (they have their own merge rules). The country with the most matches is shown.
+# (Aleksandrs 2 Dec 2026: two Thorsten Hohmanns in the head-to-head list)
+def _fullkey(k):
+    v = P.get(k)
+    if not v: return ''
+    n = unicodedata.normalize('NFKD', f"{v[1]} {v[0]}".lower()); n = ''.join(c for c in n if not unicodedata.combining(c))
+    w = re.sub(r'[^a-z ]', ' ', n.replace('ß', 'ss')).split()
+    return ' '.join(sorted(w)) if len(w) >= 2 else ''
+_BALT = {'EST', 'LAT', 'LIT'}
+_met = {frozenset((C(m['a']), C(m['b']))) for m in raw_valid}
+_byname = collections.defaultdict(set)
+for k in list(cnt):
+    r = C(k)
+    if any(P.get(x, [0, 0, ''])[2] in _BALT for x in members.get(r, {r})): continue
+    key = _fullkey(r)
+    if key: _byname[key].add(r)
+_fm = 0
+for key, rs in _byname.items():
+    if len(rs) < 2: continue
+    rs = sorted(rs, key=lambda k: -cnt[k])
+    if any(frozenset((x, y)) in _met for x in rs for y in rs if x != y): continue
+    union(rs); _fm += 1
+    r = C(rs[0]); cc_n = collections.Counter()
+    for x in members.get(r, {r}):
+        c_ = P.get(x, [0, 0, '?'])[2]
+        if c_ and c_ not in ('?', '0'): cc_n['USA' if c_ == 'UMI' else c_] += cnt[x] or 1
+    if cc_n: P[r][2] = cc_n.most_common(1)[0][0]
+print('foreign players merged by full name:', _fm)
+
 # ---------- everyone in the counted events is rated; only Latvians are shown on the site ----------
 def country(k): return P[k][2]
 eligible = set(C(k) for k in cnt)
