@@ -57,7 +57,7 @@ for cc_file in ('ee', 'lv', 'lt', 'baltic_extra', 'fi', 'se', 'dk', 'no'):   # b
     new_t = set()
     for t in cs['tournaments']:
         tid, name, date, disc, dr, dsets, hc, typ, venue, owner, nm, kept, ctry = t[:13]
-        if hc or tid in SOURCE or not date: continue      # handicap tournaments; an event listed in two files counts once
+        if (hc and str(tid) not in OV['not_handicap']) or tid in SOURCE or not date: continue      # handicap tournaments (unless checked: overrides 'not_handicap'); an event listed in two files counts once
         y, mo, dd = date.split('-')
         d['tournaments'].append([tid, name, f'{dd}.{mo}.{y[2:]}', f"{venue}{CC_SUFFIX.get(ctry, '')}", CS_GAME.get(disc, disc), owner, 0, {}])
         SOURCE[tid] = 'cuescore'; new_t.add(tid); T_CTRY[tid] = ctry
