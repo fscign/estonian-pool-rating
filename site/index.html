@@ -327,6 +327,15 @@ html:root th{color:var(--fg);border-bottom:1px solid var(--fg)}
 html:root td.rt{font-weight:700;color:var(--accent)}
 html:root .chip.on{background:#0072ce;border-color:#0072ce;color:#fff}
 html:root .site-foot{border-top:6px solid #0072ce;box-shadow:inset 0 3px 0 #000}
+/* light mode: light top band too, with the blue and black stripes of the flag underneath (Aleksandrs 3 Dec 2026) */
+html:root:not(.sysdark) header.top{background:#fff;box-shadow:inset 0 -6px 0 #0072ce, inset 0 -3px 0 #000}
+html:root:not(.sysdark) .brand{color:var(--fg)}
+html:root:not(.sysdark) nav a{color:var(--muted)}
+html:root:not(.sysdark) nav a.on{color:var(--fg)}
+html:root:not(.sysdark) .lang{border-color:var(--line)}
+html:root:not(.sysdark) .lang button{color:var(--muted)}
+html:root:not(.sysdark) .lang button.on{color:#fff}
+html:root:not(.sysdark) .flag{box-shadow:0 0 0 1px #c7ccd3}
 .mode{margin-left:6px}
 .mode button{min-width:34px}
 
