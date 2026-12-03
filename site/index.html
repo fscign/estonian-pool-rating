@@ -386,6 +386,8 @@ th{color:var(--fg);font-weight:600}
 .rkline{color:var(--muted);font-size:13px;margin:0 0 10px}
 .hcpcard{margin-top:12px}.hcp{text-align:center}.hcp h2{margin:0 0 4px;font-size:18px}.hcp>.s{margin:0}.hcprow{display:flex;gap:8px 18px;margin-top:8px;justify-content:center;flex-wrap:wrap;align-items:center}.hcp input[type=number]{width:3.6em;padding:4px 6px;font:inherit;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--fg)}.hcpres{font-size:20px;margin:10px 0 4px}
 .stp{display:inline-flex;align-items:center;gap:4px;vertical-align:middle}.stp button{width:36px;height:36px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);font:inherit;font-size:20px;line-height:1;cursor:pointer;touch-action:manipulation}.stp button:active{background:var(--line)}.hcp .stp input[type=number]{width:3em;height:36px;text-align:center;-moz-appearance:textfield}.stp input::-webkit-outer-spin-button,.stp input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+/* iPhone zooms into any text box with letters smaller than 16px and then the page can be moved sideways (Aleksandrs 3 Dec 2026) */
+@media (max-width:820px){html:root input,html:root select,html:root textarea{font-size:16px}}
 </style>
 </head>
 <body>
