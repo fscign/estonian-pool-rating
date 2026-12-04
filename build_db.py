@@ -290,7 +290,7 @@ def is_person(v):
 MINI_NO_HCP = {int(k) for k in OV['not_handicap']}
 TEAM_EVENT = re.compile(r'komand|\bteam\b', re.I)   # team championships: results inside are unreliable (decided 2026-10-23)
 EXCLUDE_TOURNAMENTS = {int(k): v['reason'] for k, v in OV['exclude_tournaments'].items()}   # never counted, even when the update fetches them again
-PAIR = re.compile(r'pār|paru|pair|dubult|parn|mix ?pār|paar|porų|poros|doubles|dvejet', re.I)   # pair events (EE 'paar', LT 'porų', EN 'doubles' added 2026-11-10)
+PAIR = re.compile(r'pār|paru|pair|dubult|parn|mix ?pār|paar|porų|poros|doubles|dvejet|parikisa|parikilpailu|scotch|jõulukas|jõulutrall', re.I)   # + FI 'parikisa', Break & Run Christmas pair events 'Jõulukas', 'jõulutrall' (Aleksandrs 4 Dec 2026)   # pair events (EE 'paar', LT 'porų', EN 'doubles' added 2026-11-10)
 EXCL_NAME = re.compile(r'bank ?pool|one ?pocket|hcp|handi?cap|handikap|фора|marat|sn[uū]k|snooker', re.I)
 def name_hcp(n, org='', date=None):   # handicap by name or organizer rule (Baribal Monday, Baribal HC, 'fora', Hill Hill Mondays): rules/score_rules.py in pool-data
     sys.path.insert(0, 'data'); import score_rules; return score_rules.name_handicap(n, org, date)
