@@ -2471,6 +2471,13 @@
    "stage": "late",
    "note": "Edgar Balabanov (TS) / Edgar Balabanov (CueScore) (Aleksandrs review v3, 22 Nov 2026)",
    "date": "2026-11-22"
+  },
+  {
+   "keep": "35910193",
+   "merge": "40748359",
+   "stage": "late",
+   "note": "Daniil Žarov / Danik Zarov: same person (Aleksandrs, monthly check Nov 2026)",
+   "date": "2026-12-06"
   }
  ],
  "cs_links": {
@@ -2651,6 +2658,22 @@
    ],
    "note": "Mirtel Nei / Mirell Nei: different people (Aleksandrs review v3, 22 Nov 2026)",
    "date": "2026-11-22"
+  },
+  {
+   "ids": [
+    "12311545",
+    "13339789"
+   ],
+   "note": "Siim Henrikson / Siim Hendrikson: keep apart, may be different people (Aleksandrs, monthly check Nov 2026)",
+   "date": "2026-12-06"
+  },
+  {
+   "ids": [
+    "29249",
+    "56274"
+   ],
+   "note": "Mark Põlder / Markus Mölder: different people (Aleksandrs, monthly check Nov 2026)",
+   "date": "2026-12-06"
   }
  ],
  "exclude_tournaments": {
@@ -2801,6 +2824,14 @@
    "score": null,
    "note": "Žadeikis 3:0 Pintšuk, BPL Grand Final Riga 2026: never played, Pintšuk did not come (issue #1)",
    "date": "2026-11-16"
+  },
+  "1092953675": {
+   "score": [
+    6,
+    7
+   ],
+   "note": "SPT Klass 1 R12 Stockholm 14.11.2026, Last sixteen: 6:8 in race to 7, CueScore shows 6:7 (Aleksandrs, monthly check Nov 2026)",
+   "date": "2026-12-06"
   }
  },
  "not_handicap": {
