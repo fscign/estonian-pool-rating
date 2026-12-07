@@ -390,7 +390,7 @@ th{color:var(--fg);font-weight:600}
 @media (max-width:820px){html:root input,html:root select,html:root textarea{font-size:16px}}
 </style>
 </head>
-<body><div style="background:#ffd84d;color:#000;text-align:center;font:13px/1.4 sans-serif;padding:6px">Test page: period rating (calendar year, last 12 months, custom period). Not the live site.</div>
+<body><div style="background:#ffd84d;color:#000;text-align:center;font:13px/1.4 sans-serif;padding:6px">Test page: period rating (last 12 months or a custom period of up to 12 months). Not the live site.</div>
 <header class="top"><div class="wrap">
   <a class="brand" href="#ranking"><span class="flag" aria-hidden="true"></span><span id="brand">Estonian Pool Rating</span></a>
   <nav id="nav">
@@ -444,7 +444,7 @@ en:{
  matchesPlayed:'Racks played', sexLbl:'Show', men:'Men', women:'Women', any:'Any', orMore:n=>`${n} or more`, custom:'Custom…', atLeast:'At least',
  lgLbl:'League', lgAll:'All leagues', lgTip:'League by the Estonian Billiard Association classification. Players not on the list play Rahvaliiga.', clubLbl:'Club', clubAll:'All clubs', clubNone:'No club',
  thPlayer:'Player', thRating:'Rating', th12:'12 mo', thRacks:'Racks', thMatches:'Matches', thLast:'Last played',
- noPlayers:'No players match these filters.', showAll:n=>`Show all ${n} players`, inactiveNote:'Inactive players keep their last rating. <sup>?</sup> = provisional rating, based on fewer than 200 racks.', provTip:'Provisional: based on fewer than 200 racks', provShort:'provisional, under 200 racks', calcOn:d=>`Last calculated on ${d}.`, viewLbl:'Rating for', viewAll:'Overall rating', viewRoll:'Last 12 months', viewCustom:'Custom period…', thPer:'Period', thVs:'+/−', perNote:(a,b,n)=>`Period rating ${a} to ${b}: only matches in this period, every rack counts the same (no time weighting). Opponents count at their rating at the time of the match. Players with at least ${n} racks in the period.`, perFrom:'From', perTo:'To',
+ noPlayers:'No players match these filters.', showAll:n=>`Show all ${n} players`, inactiveNote:'Inactive players keep their last rating. <sup>?</sup> = provisional rating, based on fewer than 200 racks.', provTip:'Provisional: based on fewer than 200 racks', provShort:'provisional, under 200 racks', calcOn:d=>`Last calculated on ${d}.`, viewLbl:'Rating for', viewAll:'Overall rating', viewRoll:'Last 12 months', viewCustom:'Custom period (up to 12 months)…', thPer:'Period', thVs:'+/−', perNote:(a,b,n)=>`Period rating ${a} to ${b}: only matches in this period, every rack counts the same (no time weighting). Opponents count at their rating at the time of the match. Players with at least ${n} racks in the period.`, perFrom:'From', perTo:'To',
  back:'← Ranking', since:(n,d)=>`${n} matches since ${d}`, rating:'Rating', ratedRacks:'Rated racks', uncomf:'Most uncomfortable opponent', fav:'Favourite opponent', oppSub:(w,l,rw,rl,d)=>`${w}–${l} in matches · ${Math.round(rw)}:${Math.round(rl)} in racks · ${Math.abs(d)} racks ${d<0?'below':'above'} expected`, oppNote:'In 8-ball, 9-ball and 10-ball matches. Most played opponent: all time. Uncomfortable and favourite opponent: among players met at least 5 times who were active in the last 5 years.', mostOpp:'Most played opponent', mostSub:(n,w,l,rw,rl)=>`${n} matches · ${w}–${l} · ${Math.round(rw)}:${Math.round(rl)} in racks`, rank:'Rank',
  history:'Rating history', historyNote:'Rating at the end of each month, recalculated from the results available at that time.', noHistory:'Not enough history yet.',
  results:'Results', p5y:'Last 5 years', p2y:'Last 2 years', p1y:'Last year', p6m:'Last 6 months', pAll:'All', pCustom:'Custom dates…', from:'From', to:'To',
@@ -499,7 +499,7 @@ et:{
  matchesPlayed:'Mängitud partiid', sexLbl:'Näita', men:'Mehed', women:'Naised', any:'Ükskõik', orMore:n=>`${n} või rohkem`, custom:'Muu…', atLeast:'Vähemalt',
  lgLbl:'Liiga', lgAll:'Kõik liigad', lgTip:'Liiga Eesti Piljardiliidu liigituse järgi. Nimekirjast puuduvad mängijad mängivad Rahvaliigas.', clubLbl:'Klubi', clubAll:'Kõik klubid', clubNone:'Klubita',
  thPlayer:'Mängija', thRating:'Reiting', th12:'12 kuud', thRacks:'Partiid', thMatches:'Mängud', thLast:'Viimati mänginud',
- noPlayers:'Nende filtritega mängijaid ei leitud.', showAll:n=>`Näita kõiki ${n} mängijat`, inactiveNote:'Mitteaktiivsed mängijad säilitavad oma viimase reitingu. <sup>?</sup> = esialgne reiting, alla 200 partii.', provTip:'Esialgne: põhineb vähem kui 200 partiil', provShort:'esialgne, alla 200 partii', calcOn:d=>`Viimati arvutatud ${d}.`, viewLbl:'Reiting', viewAll:'Üldreiting', viewRoll:'Viimased 12 kuud', viewCustom:'Vali periood…', thPer:'Periood', thVs:'+/−', perNote:(a,b,n)=>`Perioodi reiting ${a} kuni ${b}: ainult selle perioodi mängud, iga partii loeb võrdselt (ajalist kaalu pole). Vastased loevad oma tolleaegse reitinguga. Mängijad, kellel on perioodis vähemalt ${n} partiid.`, perFrom:'Alates', perTo:'Kuni',
+ noPlayers:'Nende filtritega mängijaid ei leitud.', showAll:n=>`Näita kõiki ${n} mängijat`, inactiveNote:'Mitteaktiivsed mängijad säilitavad oma viimase reitingu. <sup>?</sup> = esialgne reiting, alla 200 partii.', provTip:'Esialgne: põhineb vähem kui 200 partiil', provShort:'esialgne, alla 200 partii', calcOn:d=>`Viimati arvutatud ${d}.`, viewLbl:'Reiting', viewAll:'Üldreiting', viewRoll:'Viimased 12 kuud', viewCustom:'Vali periood (kuni 12 kuud)…', thPer:'Periood', thVs:'+/−', perNote:(a,b,n)=>`Perioodi reiting ${a} kuni ${b}: ainult selle perioodi mängud, iga partii loeb võrdselt (ajalist kaalu pole). Vastased loevad oma tolleaegse reitinguga. Mängijad, kellel on perioodis vähemalt ${n} partiid.`, perFrom:'Alates', perTo:'Kuni',
  back:'← Reiting', since:(n,d)=>`${n} mängu alates ${d}`, rating:'Reiting', ratedRacks:'Hinnatud partiid', uncomf:'Kõige ebamugavam vastane', fav:'Lemmikvastane', oppSub:(w,l,rw,rl,d)=>`${w}–${l} mängudes · ${Math.round(rw)}:${Math.round(rl)} partiides · ${Math.abs(d)} partiid ${d<0?'alla':'üle'} ootuse`, oppNote:'8-palli, 9-palli ja 10-palli mängudes. Enim mängitud vastane: kogu aeg. Ebamugavam ja lemmikvastane: vähemalt 5 korda kohatud mängijate seast, kes on olnud aktiivsed viimase 5 aasta jooksul.', mostOpp:'Enim mängitud vastane', mostSub:(n,w,l,rw,rl)=>`${n} mängu · ${w}–${l} · ${Math.round(rw)}:${Math.round(rl)} partiides`, rank:'Koht',
  history:'Reitingu ajalugu', historyNote:'Reiting iga kuu lõpus, ümber arvutatud tol ajal teada olnud tulemuste põhjal.', noHistory:'Ajalugu on veel liiga vähe.',
  results:'Tulemused', p5y:'Viimased 5 aastat', p2y:'Viimased 2 aastat', p1y:'Viimane aasta', p6m:'Viimased 6 kuud', pAll:'Kõik', pCustom:'Muud kuupäevad…', from:'Alates', to:'Kuni',
@@ -652,14 +652,19 @@ function ranking(){
   <p class="starhint" id="starhint"></p>
   <p class="note" id="pernote" hidden></p>
   <p class="note">${t('inactiveNote')} ${t('calcOn',fmtD(isoToNum(GEN)))}</p>`;
-  {const lastM=D.months[D.months.length-1], yrs=[...new Set(D.matches.map(m=>String(m[0]).slice(0,4)))].sort().reverse();
-   $('#view').innerHTML=`<option value="all">${t('viewAll')}</option>`+yrs.map(y=>`<option value="y${y}">${y}</option>`).join('')+`<option value="roll">${t('viewRoll')}</option><option value="custom">${t('viewCustom')}</option>`;
+  {const lastM=D.months[D.months.length-1];
+   $('#view').innerHTML=`<option value="all">${t('viewAll')}</option><option value="roll">${t('viewRoll')}</option><option value="custom">${t('viewCustom')}</option>`;   // no list of years, custom period up to 12 months (Aleksandrs 7 Dec 2026)
    if(![...$('#view').options].some(o=>o.value===RS.view)) RS.view='all';
    if(!RS.pt) RS.pt=lastM; if(!RS.pf){const [y,m]=lastM.split('-').map(Number);const d=new Date(y,m-12,1);RS.pf=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
    $('#view').value=RS.view; $('#pf').value=RS.pf; $('#pt').value=RS.pt; $('#pf').max=$('#pt').max=lastM; $('#pf').min=$('#pt').min=D.months[0];
    $('#view').onchange=e=>{RS.view=e.target.value;RS.lim=100;drawRank()};
-   $('#pf').onchange=e=>{if(e.target.value){RS.pf=e.target.value;RS.lim=100;drawRank()}};
-   $('#pt').onchange=e=>{if(e.target.value){RS.pt=e.target.value;RS.lim=100;drawRank()}};}
+   const mAdd=(m,k)=>{const [y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+   const fix=ch=>{if(RS.pf>RS.pt){if(ch==='f')RS.pt=RS.pf;else RS.pf=RS.pt}
+     if(ch==='f'&&RS.pt>mAdd(RS.pf,11))RS.pt=mAdd(RS.pf,11); if(ch==='t'&&RS.pf<mAdd(RS.pt,-11))RS.pf=mAdd(RS.pt,-11);
+     if(RS.pt>lastM)RS.pt=lastM; $('#pf').value=RS.pf;$('#pt').value=RS.pt};
+   fix('t');
+   $('#pf').onchange=e=>{if(e.target.value){RS.pf=e.target.value;fix('f');RS.lim=100;drawRank()}};
+   $('#pt').onchange=e=>{if(e.target.value){RS.pt=e.target.value;fix('t');RS.lim=100;drawRank()}};}
   $('#club').onchange=e=>{RS.club=e.target.value;RS.lim=100;drawRank()};
   if(!LGS.includes(RS.lg)) RS.lg='';
   $('#lg').onchange=e=>{RS.lg=e.target.value;RS.lim=100;drawRank()};
