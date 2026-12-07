@@ -444,7 +444,7 @@ en:{
  matchesPlayed:'Racks played', sexLbl:'Show', men:'Men', women:'Women', any:'Any', orMore:n=>`${n} or more`, custom:'Custom…', atLeast:'At least',
  lgLbl:'League', lgAll:'All leagues', lgTip:'League by the Estonian Billiard Association classification. Players not on the list play Rahvaliiga.', clubLbl:'Club', clubAll:'All clubs', clubNone:'No club',
  thPlayer:'Player', thRating:'Rating', th12:'12 mo', thRacks:'Racks', thMatches:'Matches', thLast:'Last played',
- noPlayers:'No players match these filters.', showAll:n=>`Show all ${n} players`, inactiveNote:'Inactive players keep their last rating. <sup>?</sup> = provisional rating, based on fewer than 200 racks.', provTip:'Provisional: based on fewer than 200 racks', provShort:'provisional, under 200 racks', calcOn:d=>`Last calculated on ${d}.`, viewLbl:'Rating for', viewAll:'Overall rating', viewRoll:'Last 12 months', viewCustom:'Custom period', thPer:'Period', thVs:'+/−', perNote:(a,b,n)=>`Period rating ${a} to ${b}: only matches in this period, every rack counts the same (no time weighting). Opponents count at their rating at the time of the match. Players with at least ${n} racks in the period. A custom period can be up to 1 year long.`, perFrom:'From', perTo:'To',
+ noPlayers:'No players match these filters.', showAll:n=>`Show all ${n} players`, inactiveNote:'Only players with an established rating (200+ racks) are listed. Inactive players keep their last rating.', provTip:'Provisional: based on fewer than 200 racks', provShort:'provisional, under 200 racks', calcOn:d=>`Last calculated on ${d}.`, viewLbl:'Rating for', viewAll:'Overall rating', viewRoll:'Last 12 months', viewCustom:'Custom period', thPer:'Period', thVs:'+/−', perNote:(a,b,n)=>`Period rating ${a} to ${b}: only matches in this period, every rack counts the same (no time weighting). Opponents count at their rating at the time of the match. Players with at least ${n} racks in the period. A custom period can be up to 1 year long.`, perFrom:'From', perTo:'To',
  back:'← Ranking', since:(n,d)=>`${n} matches since ${d}`, rating:'Rating', ratedRacks:'Rated racks', uncomf:'Most uncomfortable opponent', fav:'Favourite opponent', oppSub:(w,l,rw,rl,d)=>`${w}–${l} in matches · ${Math.round(rw)}:${Math.round(rl)} in racks · ${Math.abs(d)} racks ${d<0?'below':'above'} expected`, oppNote:'In 8-ball, 9-ball and 10-ball matches. Most played opponent: all time. Uncomfortable and favourite opponent: among players met at least 5 times who were active in the last 5 years.', mostOpp:'Most played opponent', mostSub:(n,w,l,rw,rl)=>`${n} matches · ${w}–${l} · ${Math.round(rw)}:${Math.round(rl)} in racks`, rank:'Rank',
  history:'Rating history', historyNote:'Rating at the end of each month, recalculated from the results available at that time.', noHistory:'Not enough history yet.',
  results:'Results', p5y:'Last 5 years', p2y:'Last 2 years', p1y:'Last year', p6m:'Last 6 months', pAll:'All', pCustom:'Custom dates…', from:'From', to:'To',
@@ -499,7 +499,7 @@ et:{
  matchesPlayed:'Mängitud partiid', sexLbl:'Näita', men:'Mehed', women:'Naised', any:'Ükskõik', orMore:n=>`${n} või rohkem`, custom:'Muu…', atLeast:'Vähemalt',
  lgLbl:'Liiga', lgAll:'Kõik liigad', lgTip:'Liiga Eesti Piljardiliidu liigituse järgi. Nimekirjast puuduvad mängijad mängivad Rahvaliigas.', clubLbl:'Klubi', clubAll:'Kõik klubid', clubNone:'Klubita',
  thPlayer:'Mängija', thRating:'Reiting', th12:'12 kuud', thRacks:'Partiid', thMatches:'Mängud', thLast:'Viimati mänginud',
- noPlayers:'Nende filtritega mängijaid ei leitud.', showAll:n=>`Näita kõiki ${n} mängijat`, inactiveNote:'Mitteaktiivsed mängijad säilitavad oma viimase reitingu. <sup>?</sup> = esialgne reiting, alla 200 partii.', provTip:'Esialgne: põhineb vähem kui 200 partiil', provShort:'esialgne, alla 200 partii', calcOn:d=>`Viimati arvutatud ${d}.`, viewLbl:'Reiting', viewAll:'Üldreiting', viewRoll:'Viimased 12 kuud', viewCustom:'Vali periood', thPer:'Periood', thVs:'+/−', perNote:(a,b,n)=>`Perioodi reiting ${a} kuni ${b}: ainult selle perioodi mängud, iga partii loeb võrdselt (ajalist kaalu pole). Vastased loevad oma tolleaegse reitinguga. Mängijad, kellel on perioodis vähemalt ${n} partiid. Valitud periood võib olla kuni 1 aasta pikk.`, perFrom:'Alates', perTo:'Kuni',
+ noPlayers:'Nende filtritega mängijaid ei leitud.', showAll:n=>`Näita kõiki ${n} mängijat`, inactiveNote:'Nimekirjas on ainult väljakujunenud reitinguga mängijad (200+ partiid). Mitteaktiivsed mängijad säilitavad oma viimase reitingu.', provTip:'Esialgne: põhineb vähem kui 200 partiil', provShort:'esialgne, alla 200 partii', calcOn:d=>`Viimati arvutatud ${d}.`, viewLbl:'Reiting', viewAll:'Üldreiting', viewRoll:'Viimased 12 kuud', viewCustom:'Vali periood', thPer:'Periood', thVs:'+/−', perNote:(a,b,n)=>`Perioodi reiting ${a} kuni ${b}: ainult selle perioodi mängud, iga partii loeb võrdselt (ajalist kaalu pole). Vastased loevad oma tolleaegse reitinguga. Mängijad, kellel on perioodis vähemalt ${n} partiid. Valitud periood võib olla kuni 1 aasta pikk.`, perFrom:'Alates', perTo:'Kuni',
  back:'← Reiting', since:(n,d)=>`${n} mängu alates ${d}`, rating:'Reiting', ratedRacks:'Hinnatud partiid', uncomf:'Kõige ebamugavam vastane', fav:'Lemmikvastane', oppSub:(w,l,rw,rl,d)=>`${w}–${l} mängudes · ${Math.round(rw)}:${Math.round(rl)} partiides · ${Math.abs(d)} partiid ${d<0?'alla':'üle'} ootuse`, oppNote:'8-palli, 9-palli ja 10-palli mängudes. Enim mängitud vastane: kogu aeg. Ebamugavam ja lemmikvastane: vähemalt 5 korda kohatud mängijate seast, kes on olnud aktiivsed viimase 5 aasta jooksul.', mostOpp:'Enim mängitud vastane', mostSub:(n,w,l,rw,rl)=>`${n} mängu · ${w}–${l} · ${Math.round(rw)}:${Math.round(rl)} partiides`, rank:'Koht',
  history:'Reitingu ajalugu', historyNote:'Reiting iga kuu lõpus, ümber arvutatud tol ajal teada olnud tulemuste põhjal.', noHistory:'Ajalugu on veel liiga vähe.',
  results:'Tulemused', p5y:'Viimased 5 aastat', p2y:'Viimased 2 aastat', p1y:'Viimane aasta', p6m:'Viimased 6 kuud', pAll:'Kõik', pCustom:'Muud kuupäevad…', from:'Alates', to:'Kuni',
@@ -636,9 +636,6 @@ function ranking(){
     <span class="inline" id="pcust"><label>${t('perFrom')}<input id="pf" type="date"></label><label>${t('perTo')}<input id="pt" type="date"></label></span>
     <label class="ovonly">${t('playedWithin')}<select id="act">
       <option value="12">${t('last1y')}</option><option value="24">${t('last2y')}</option><option value="60">${t('last5y')}</option><option value="0">${t('anyTime')}</option></select></label>
-    <label class="ovonly">${t('matchesPlayed')}<span class="inline"><select id="minm">
-      <option value="0">${t('any')}</option><option value="200">${t('orMore',200)}</option><option value="500">${t('orMore',500)}</option><option value="1000">${t('orMore',1000)}</option><option value="custom">${t('custom')}</option></select>
-      <input id="minc" type="number" min="0" step="1" inputmode="numeric" placeholder="${t('atLeast')}" value="${esc(RS.minc)}" aria-label="${t('atLeast')}"></span></label>
     <div class="clabel">${t('sexLbl')}<span class="chips"><button class="chip${RS.sx.includes('m')?' on':''}" data-sx="m">${t('men')}</button><button class="chip${RS.sx.includes('f')?' on':''}" data-sx="f">${t('women')}</button></span></div>
     <label title="${esc(t('lgTip'))}">${t('lgLbl')}<select id="lg"></select></label>
     <label>${t('clubLbl')}<select id="club"></select></label>
@@ -668,13 +665,10 @@ function ranking(){
   $('#club').onchange=e=>{RS.club=e.target.value;RS.lim=100;drawRank()};
   if(!LGS.includes(RS.lg)) RS.lg='';
   $('#lg').onchange=e=>{RS.lg=e.target.value;RS.lim=100;drawRank()};
-  $('#act').value=RS.active; $('#minm').value=presets.includes(RS.minm)?RS.minm:'custom'; $('#minc').hidden=$('#minm').value!=='custom';
   $('#q').oninput=e=>{RS.q=e.target.value;RS.lim=100;drawRank()};
   if(RS.active==='custom') RS.active='24';
   $('#act').value=RS.active;
   $('#act').onchange=e=>{RS.active=e.target.value;RS.lim=100;drawRank()};
-  $('#minm').onchange=e=>{RS.minm=e.target.value;$('#minc').hidden=RS.minm!=='custom';if(RS.minm==='custom')$('#minc').focus();RS.lim=100;drawRank()};
-  $('#minc').oninput=e=>{RS.minc=e.target.value;RS.lim=100;drawRank()};
   document.querySelectorAll('[data-sx]').forEach(b=>b.onclick=()=>{const k=b.dataset.sx;let v=RS.sx.includes(k)?RS.sx.replace(k,''):RS.sx+k;if(!v)v=k==='m'?'f':'m';RS.sx=v;document.querySelectorAll('[data-sx]').forEach(x=>x.classList.toggle('on',v.includes(x.dataset.sx)));RS.lim=100;drawRank()});
   document.querySelectorAll('th.sort').forEach(th=>{th.dataset.label=th.textContent;th.onclick=()=>{const s=th.dataset.s;RS.dir=RS.sort===s?-RS.dir:(s==='name'?1:-1);RS.sort=s;drawRank()}});
   drawRank();
@@ -699,7 +693,7 @@ function periodRatings([f,to]){   // performance over the period: every rack cou
 }
 function drawRank(){
   store('rk-ee2',{view:RS.view,pf:RS.pf,pt:RS.pt,active:RS.active,minm:RS.minm,minc:RS.minc,sx:RS.sx,lg:RS.lg,club:RS.club,sort:RS.sort,dir:RS.dir});
-  const minM=RS.minm==='custom'?(+RS.minc||0):+RS.minm;
+  const minM=200;   // ranking shows established players only, 200+ racks; the racks filter is gone (Aleksandrs 7 Dec 2026)
   const cut=+RS.active?yearsAgo(+RS.active/12):0, q=sfold(RS.q.trim());
   const PERV=periodView();
   document.querySelectorAll('.ovonly').forEach(e=>e.hidden=!!PERV); $('#pcust').hidden=RS.view!=='custom';
