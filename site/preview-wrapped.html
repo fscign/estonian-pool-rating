@@ -1247,8 +1247,8 @@ function wrapData(id){
   let up=null; rk.filter(r=>r.w>r.l&&Math.round(r.w)>=4&&r.or!=null).forEach(r=>{const p=1/(1+Math.pow(2,(r.or-r.mr)/100)), ch=raceWin(p,Math.round(r.w)); if(!up||ch<up.ch) up={...r,ch}});
   if(up&&up.ch>=0.5) up={...rk.filter(r=>r.w>r.l&&r.or!=null).reduce((a,r)=>!a||r.or>a.or?r:a,null),ch:null};
   // rival: most matches against one opponent, races to 5+ only (same rule as the Stats rivalries)
-  const op={}; R.filter(r=>r.g!=='14.1'&&Math.max(r.dw,r.dl)>=5).forEach(r=>{const x=op[r.o]||(op[r.o]={o:r.o,n:0,w:0}); x.n++; if(r.w>r.l)x.w++});
-  const riv=Object.values(op).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n||b.w-a.w)[0]||null;
+  const op={}; R.filter(r=>r.g!=='14.1'&&Math.max(r.dw,r.dl)>=5).forEach(r=>{const x=op[r.o]||(op[r.o]={o:r.o,n:0,w:0,k:0}); x.n++; x.k+=r.w+r.l; if(r.w>r.l)x.w++});
+  const riv=Object.values(op).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n||b.k-a.k)[0]||null;   // tie on matches: more racks played wins (Aleksandrs 17 Dec)
   // best tournament by performance (15+ racks), same method as the profile box
   const TT={}; rk.forEach(r=>{const x=TT[r.m[1]]||(TT[r.m[1]]={tid:r.m[1],w:0,l:0,dw:0,dl:0,g:[]}); x.w+=r.w;x.l+=r.l;x.dw+=r.dw;x.dl+=r.dl;x.g.push([r.or??r.mr,r.w+r.l])});
   const tperf=x=>{const W=x.w||0.5,N=(x.w||0.5)+(x.l||0.5);let a=0,b=1600;for(let k=0;k<40;k++){const mid=(a+b)/2;const e=x.g.reduce((s,[ro,n])=>s+n/(1+Math.pow(2,(ro-mid)/100)),0)*N/(x.w+x.l);if(e<W)a=mid;else b=mid}return Math.round((a+b)/2)};
