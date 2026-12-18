@@ -60,6 +60,12 @@
 .ws.on .wbars i{animation:wgrow .5s calc(.3s + var(--i)*50ms) ease-out forwards}@keyframes wgrow{to{transform:none}}
 .wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.wgrid div{background:rgba(0,0,0,.25);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
 .wgrid b{font-size:30px;line-height:1.05}.wgrid .w2{grid-column:1/-1}.wgrid .w2 b{font-size:20px}.wgrid span{font-size:14px;opacity:.85;font-family:system-ui,sans-serif}
+.wmed{display:flex;gap:18px;margin:16px 0 4px}.wm{display:flex;flex-direction:column;align-items:center;gap:4px;transform:scale(0)}
+.wm i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:24px;color:#000;box-shadow:inset 0 0 0 4px rgba(0,0,0,.15)}
+.wm1 i{background:#E3B83B}.wm2 i{background:#C9CED6}.wm3 i{background:#C8814B}.wm b{font-size:28px;line-height:1}.wm small{font-size:13px;opacity:.8;font-family:system-ui,sans-serif}
+.ws.on .wm{animation:wpop .45s calc(.5s + var(--i)*180ms) cubic-bezier(.3,1.6,.5,1) forwards}
+@media (prefers-reduced-motion: reduce){.wm{animation:none!important;transform:none!important}}
+.wwon{margin:0;padding:0;list-style:none;font:15px/1.35 system-ui,sans-serif}.wwon li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 0;border-top:1px solid rgba(255,255,255,.18)}.wwon .wmore{opacity:.7}
 .wbrand{margin:10px 0 0;font-size:15px;font-weight:700;color:#F5C400}
 .wacts{display:flex;gap:10px;margin-top:6px}.wacts button{font:600 15px var(--f-display);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#000}.wacts .wagain{background:#F5C400}
 @media (prefers-reduced-motion: reduce){.ws>*,.ws.on>*,.wdots i,.wbars i,.wspark path,.wspark circle,.wring .wrv,.ws-cover .wball{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.wring .wrv{stroke-dashoffset:calc(100 - var(--p))!important}}
@@ -1212,7 +1218,7 @@ function about(){
 }
 /* ---------------- year wrap-up (test page, Aleksandrs 17 Dec 2026) ---------------- */
 const WTX={
- en:{btn:y=>`Your ${y} in pool`,yours:y=>`Your ${y}`,intro:'A year at the table, in numbers.',tap:'Tap to continue',
+ en:{podT:'Tournament podiums',winsL:n=>n===1?'tournament win':'tournament wins',podL:n=>n===1?'podium finish':'podium finishes',pl:['1st','2nd','3rd'],wonT:'Won',more:n=>`and ${n} more`,btn:y=>`Your ${y} in pool`,yours:y=>`Your ${y}`,intro:'A year at the table, in numbers.',tap:'Tap to continue',
   played:'You played',matches:'matches',racks:'racks',tours:'tournaments',days:n=>`on ${n} different days`,
   won:'You won',ofm:n=>`of ${n} matches`,rackPct:p=>`and ${p}% of all racks`,
   journey:'Your rating',from:(a,b)=>`from ${a} at the start of the year to ${b} now`,up:d=>`+${d} this year`,down:d=>`${d} this year`,flat:'Same as a year ago',
@@ -1222,7 +1228,7 @@ const WTX={
   month:'Busiest month',mSub:n=>`${n} matches`,game:'Favourite game',gSub:n=>`${n} racks`,
   sum:y=>`Your ${y} in one card`,close:'Close',again:'Watch again',lbl:'Year in pool',
   months:['January','February','March','April','May','June','July','August','September','October','November','December']},
- et:{btn:y=>`Sinu ${y}. aasta piljardis`,yours:y=>`Sinu ${y}`,intro:'Aasta piljardilaua taga numbrites.',tap:'Puuduta, et jätkata',
+ et:{podT:'Turniiride poodiumid',winsL:n=>n===1?'turniirivõit':'turniirivõitu',podL:n=>n===1?'poodiumikoht':'poodiumikohta',pl:['1. koht','2. koht','3. koht'],wonT:'Võitsid',more:n=>`ja veel ${n}`,btn:y=>`Sinu ${y}. aasta piljardis`,yours:y=>`Sinu ${y}`,intro:'Aasta piljardilaua taga numbrites.',tap:'Puuduta, et jätkata',
   played:'Sa mängisid',matches:'mängu',racks:'partiid',tours:'turniiril',days:n=>`${n} erineval päeval`,
   won:'Sa võitsid',ofm:n=>`võitu ${n} mängust`,rackPct:p=>`ja ${p}% kõigist partiidest`,
   journey:'Sinu reiting',from:(a,b)=>`aasta alguse ${a} asemel nüüd ${b}`,up:d=>`+${d} sel aastal`,down:d=>`${d} sel aastal`,flat:'Sama mis aasta tagasi',
@@ -1253,10 +1259,22 @@ function wrapData(id){
   const TT={}; rk.forEach(r=>{const x=TT[r.m[1]]||(TT[r.m[1]]={tid:r.m[1],w:0,l:0,dw:0,dl:0,g:[]}); x.w+=r.w;x.l+=r.l;x.dw+=r.dw;x.dl+=r.dl;x.g.push([r.or??r.mr,r.w+r.l])});
   const tperf=x=>{const W=x.w||0.5,N=(x.w||0.5)+(x.l||0.5);let a=0,b=1600;for(let k=0;k<40;k++){const mid=(a+b)/2;const e=x.g.reduce((s,[ro,n])=>s+n/(1+Math.pow(2,(ro-mid)/100)),0)*N/(x.w+x.l);if(e<W)a=mid;else b=mid}return Math.round((a+b)/2)};
   const bt=Object.values(TT).filter(x=>x.w+x.l>=15).map(x=>({...x,p:tperf(x)})).sort((a,b)=>b.p-a.p)[0]||null;
+  // podiums from bracket stages: final won = 1st, final lost = 2nd, semi final lost = 3rd (Aleksandrs 18 Dec 2026)
+  const isF=x=>/^(se - )?final( set \d+)?$/i.test(x||''), isS=x=>/^(se - )?semi ?finals?( set \d+)?$/i.test(x||'');
+  const PT={}; R.forEach(r=>{const st=D.stages[r.m[6]]; const x=PT[r.m[1]]||(PT[r.m[1]]={tid:r.m[1],d:r.m[0],fw:0,fl:0,sw:0,sl:0}); x.d=Math.max(x.d,r.m[0]);
+    if(isF(st)){if(r.w>r.l)x.fw++;else if(r.l>r.w)x.fl++} else if(isS(st)){if(r.w>r.l)x.sw++;else if(r.l>r.w)x.sl++}});
+  // brackets numbered "Round 1, 2, 3..." (Tournament Service, some CueScore): the last round with one match is the final, the one before with two matches the semi finals
+  if(!window.__TM){window.__TM={}; D.matches.forEach(m=>(__TM[m[1]]||(__TM[m[1]]=[])).push(m))}
+  const rn=x=>{const k=/^round (\d+)( - race to \d+)?$/i.exec(x||'');return k?+k[1]:0};
+  Object.values(PT).forEach(x=>{ if(x.fw||x.fl||x.sw||x.sl||!/^(cuescore|tournamentservice)$/.test(TO[x.tid].src)) return; const ms=__TM[x.tid]||[], c={}; let top=0;
+    ms.forEach(m=>{const k=rn(D.stages[m[6]]); if(k){c[k]=(c[k]||0)+1; top=Math.max(top,k)}}); if(!top||c[top]!==1||c[top-1]!==2||(c[top-2]||0)<4) return;   // full bracket shape only: big events keep just our players' matches
+    ms.forEach(m=>{const k=rn(D.stages[m[6]]); if(m[2]!==id&&m[3]!==id) return; const w=m[2]===id?m[4]>m[5]:m[5]>m[4], l=m[2]===id?m[5]>m[4]:m[4]>m[5];
+      if(k===top){if(w)x.fw++;else if(l)x.fl++} else if(k===top-1&&c[k]===2){if(w)x.sw++;else if(l)x.sl++}})});
+  const pods=Object.values(PT).map(x=>({...x,pl:(x.fw||x.fl)?(x.fw>x.fl?1:x.fl>x.fw?2:0):(x.sl&&!x.sw?3:0)})).filter(x=>x.pl).sort((a,b)=>a.pl-b.pl||b.d-a.d);
   const mc=Array(12).fill(0); R.forEach(r=>mc[+String(r.m[0]).slice(4,6)-1]++); const bm=mc.indexOf(Math.max(...mc));
   const gc={}; R.forEach(r=>{gc[r.g]=(gc[r.g]||0)+(r.g==='14.1'?0:r.w+r.l)}); const fg=Object.entries(gc).sort((a,b)=>b[1]-a[1])[0];
   return {Y,n:R.length,won,rw:Math.round(rw),rl:Math.round(rl),racks:Math.round(rw+rl),tours:new Set(R.map(r=>r.m[1])).size,days:new Set(R.map(r=>r.m[0])).size,
-    r0:Math.round(r0),r1,line,up,riv,bt,mc,bm,fg};
+    r0:Math.round(r0),r1,line,up,riv,bt,mc,bm,fg,pods};
 }
 function wrapInit(id){
   const W=wrapData(id), host=document.querySelector('.phead>div'); if(!W||!host) return;
@@ -1281,13 +1299,17 @@ function wrapOpen(id,W){
   if(W.riv){const r=W.riv,l=r.n-r.w; S.push(`<div class="ws"><p class="wk">${esc(wt('rival'))}</p><h2 class="wname">${esc(pname(r.o))}</h2><p class="wl">${esc(r.w>l?wt('rivalSub',r.n,r.w,l):wt('rivalSubL',r.n,r.w,l))}</p>
     <div class="wdots">${Array.from({length:Math.min(r.n,24)},(_,i)=>`<i class="${i<Math.round(r.w*Math.min(r.n,24)/r.n)?'w':''}" style="--i:${i}"></i>`).join('')}</div></div>`)}
   if(W.bt) S.push(`<div class="ws"><p class="wk">${esc(wt('bestT'))}</p><h2 class="wname">${esc(TO[W.bt.tid].name)}</h2><div class="wbig wacc">${cnt(W.bt.p)}</div><p class="wsub">${esc(wt('perf',W.bt.p))} · ${W.bt.dw}:${W.bt.dl}</p></div>`);
+  if(W.pods.length){const c=[1,2,3].map(k=>W.pods.filter(x=>x.pl===k).length), wins=W.pods.filter(x=>x.pl===1), big=c[0]||W.pods.length;
+    S.push(`<div class="ws"><p class="wk">${esc(wt('podT'))}</p><div class="wbig wacc">${cnt(big)}</div><p class="wl">${esc(c[0]?wt('winsL',c[0]):wt('podL',W.pods.length))}</p>
+    <div class="wmed">${c.map((n,k)=>`<span class="wm wm${k+1}" style="--i:${k}"><i>${k+1}</i><b>${n}</b><small>${esc(wt('pl')[k])}</small></span>`).join('')}</div>
+    ${wins.length?`<p class="wsub">${esc(wt('wonT'))}:</p><ul class="wwon">${wins.slice(0,3).map(x=>`<li>${esc(TO[x.tid].name)}</li>`).join('')}${wins.length>3?`<li class="wmore">${esc(wt('more',wins.length-3))}</li>`:''}</ul>`:''}</div>`)}
   const mx=Math.max(...W.mc)||1;
   S.push(`<div class="ws"><p class="wk">${esc(wt('month'))}</p><h2 class="wname">${esc(wt('months')[W.bm])}</h2><p class="wl">${esc(wt('mSub',W.mc[W.bm]))}</p>
     <div class="wbars">${W.mc.map((v,i)=>`<i class="${i===W.bm?'on':''}" style="--h:${Math.max(3,Math.round(100*v/mx))}%;--i:${i}"></i>`).join('')}</div>
     ${W.fg?`<p class="wsub">${esc(wt('game'))}: <b>${esc(W.fg[0])}</b> · ${esc(wt('gSub',W.fg[1]))}</p>`:''}</div>`);
   S.push(`<div class="ws ws-sum"><p class="wk">${esc(wt('sum',W.Y))}</p><h2 class="wname">${nm}</h2>
     <div class="wgrid"><div><b>${num(W.n)}</b><span>${esc(wt('matches'))}</span></div><div><b>${pct}%</b><span>${esc(wt('won')).toLowerCase()}</span></div><div><b>${num(W.racks)}</b><span>${esc(wt('racks'))}</span></div><div><b>${W.r1}</b><span>${esc(d>0?wt('up',d):d<0?wt('down',d):wt('flat'))}</span></div>
-    ${W.riv?`<div class="w2"><b>${esc(pname(W.riv.o))}</b><span>${esc(wt('rival'))}</span></div>`:''}${W.bt?`<div class="w2"><b>${esc(TO[W.bt.tid].name)}</b><span>${esc(wt('bestT'))}</span></div>`:''}</div>
+    ${W.pods.length?`<div><b>${W.pods.filter(x=>x.pl===1).length}</b><span>${esc(wt('winsL',W.pods.filter(x=>x.pl===1).length))}</span></div><div><b>${W.pods.length}</b><span>${esc(wt('podL',W.pods.length))}</span></div>`:''}${W.riv?`<div class="w2"><b>${esc(pname(W.riv.o))}</b><span>${esc(wt('rival'))}</span></div>`:''}${W.bt?`<div class="w2"><b>${esc(TO[W.bt.tid].name)}</b><span>${esc(wt('bestT'))}</span></div>`:''}</div>
     <p class="wbrand">ee.poolrating.eu</p><div class="wacts"><button type="button" class="wagain">${esc(wt('again'))}</button><button type="button" class="wclose2">${esc(wt('close'))}</button></div></div>`);
   const dlg=document.createElement('div'); dlg.className='ywrap'; dlg.setAttribute('role','dialog'); dlg.setAttribute('aria-modal','true'); dlg.setAttribute('aria-label',wt('lbl'));
   dlg.innerHTML=`<div class="wbarbox">${S.map(()=>'<i><b></b></i>').join('')}</div><button type="button" class="wx" aria-label="${esc(wt('close'))}">×</button><div class="wstage">${S.join('')}</div>`;
