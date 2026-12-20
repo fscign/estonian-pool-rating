@@ -938,7 +938,7 @@ function famePage(){
   if(!HOF){$('#app').innerHTML='<div class="empty">…</div>';loadHof(()=>{if(HOF)famePage();else $('#app').innerHTML=`<div class="empty">${t('loadErr')}</div>`});return}
   const SRC=FS2.comp==='rk'?RK:HOF;
   const cats=[['Main','fMain'],['Women','fWomen'],['Sen','fSen'],['Jun','fJun']].filter(([k])=>!(FS2.comp==='rk'&&k!=='Main'));   // Meistriliiga: one category
-  const discs=[['Pool 8','8-ball'],['Pool 9','9-ball'],['Pool 10','10-ball'],['Pool 14+1','14.1'],['3in1','3-in-1']].filter(([k])=>!(FS2.comp==='rk'&&(k==='Pool 8'||k==='Pool 14+1')));   // Meistriliiga stages: 9-ball and 10-ball
+  const discs=[['Pool 8','8-ball'],['Pool 9','9-ball'],['Pool 10','10-ball'],['Pool 14+1','14.1']].filter(([k])=>!(FS2.comp==='rk'&&(k==='Pool 8'||k==='Pool 14+1')));   // Meistriliiga stages: 9-ball and 10-ball
   const ok=FS2.cat.flatMap(c=>CATMAP[c]); const L=SRC.filter(r=>ok.includes(r[1])&&FS2.disc.includes(r[2])&&(r[3]||r[4]));
   const YRS=[...new Set(SRC.map(r=>r[0]))].sort((a,b)=>b-a); if(FS2.year&&!YRS.includes(FS2.year)) FS2.year=0;
   const CO=['Main','Women','Juniors','Seniors'], DO=['Pool 8','Pool 9','Pool 10','Pool 14+1','3in1'];

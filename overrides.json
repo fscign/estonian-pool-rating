@@ -2043,9 +2043,9 @@
   },
   "23807": {
    "first": "Maksim",
-   "last": "Pinchuk",
-   "note": "Aleksandrs review 22 Nov 2026",
-   "date": "2026-11-22"
+   "last": "Pintšuk",
+   "note": "Aleksandrs 20 Dec 2026 (was Pinchuk, set 22 Nov)",
+   "date": "2026-12-20"
   },
   "88747600": {
    "first": "Mairon",
@@ -2070,6 +2070,12 @@
    "last": "Piir",
    "note": "Aleksandrs review 22 Nov 2026: same as Mari Piir",
    "date": "2026-11-22"
+  },
+  "4470": {
+   "first": "Liana",
+   "last": "Matšukans",
+   "note": "Aleksandrs 20 Dec 2026, same spelling as the Hall of Fame",
+   "date": "2026-12-20"
   }
  },
  "merges": [
