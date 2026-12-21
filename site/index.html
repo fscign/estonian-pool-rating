@@ -12,7 +12,7 @@
 .wrapbtn{margin-top:12px;display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--f-display);letter-spacing:.02em;padding:10px 16px 10px 10px;border-radius:999px;border:0;background:#0072CE;color:#fff;cursor:pointer}
 .wrapbtn:hover{background:#005fae}.wrapbtn:focus-visible{outline:3px solid #F5C400;outline-offset:2px}
 .wb8{width:24px;height:24px;border-radius:50%;background:#000;display:grid;place-items:center;font-size:12px;box-shadow:inset 0 0 0 5px #000,inset 0 0 0 12px #fff;color:#000}
-.ywrap{position:fixed;inset:0;z-index:1000;background:#000;color:#fff;display:flex;flex-direction:column;font-family:var(--f-display);user-select:none}
+.ywrap{position:fixed;inset:0;z-index:1000;background:#000;color:#fff;display:flex;flex-direction:column;font-family:var(--f-display);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}.ywrap *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .wbarbox{display:flex;gap:5px;padding:14px 16px 0;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
 .wbarbox i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}.wbarbox b{display:block;height:100%;width:0;background:#fff}
 .wx{position:absolute;top:24px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(120,120,120,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
@@ -1164,18 +1164,28 @@ function wrapOpen(id,W){
   dlg.innerHTML=`<div class="wbarbox">${S.map(()=>'<i><b></b></i>').join('')}</div><button type="button" class="wx" aria-label="${esc(wt('close'))}">×</button><div class="wstage">${S.join('')}</div>`;
   document.body.appendChild(dlg); document.body.style.overflow='hidden';
   const slides=[...dlg.querySelectorAll('.ws')], bars=[...dlg.querySelectorAll('.wbarbox b')], DUR=6000, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur=-1, timer=null, raf=null;
+  let cur=-1, timer=null, raf=null, started=0, left=DUR, paused=false, holdT=null, held=false, skipClick=false;
+  const run=(i,ms)=>{started=performance.now(); left=ms; requestAnimationFrame(()=>requestAnimationFrame(()=>{bars[i].style.transition=`width ${ms}ms linear`;bars[i].style.width='100%'})); timer=setTimeout(()=>show(i+1),ms)};
   const countUp=el=>{const to=+el.dataset.to; if(RM){el.textContent=num(to);return} const t0=performance.now(), T=1100;
     const f=now=>{const k=Math.min(1,(now-t0)/T), e=1-Math.pow(1-k,3); el.textContent=num(Math.round(to*e)); if(k<1&&el.isConnected) requestAnimationFrame(f)}; requestAnimationFrame(f)};
   const show=i=>{ if(i<0) i=0; if(i>=slides.length){close();return}
     cur=i; slides.forEach((s,k)=>s.classList.toggle('on',k===i)); bars.forEach((b,k)=>{b.style.transition='none';b.style.width=k<i?'100%':'0%'});
     slides[i].querySelectorAll('.wcnt').forEach(countUp);
-    clearTimeout(timer); if(i<slides.length-1){ requestAnimationFrame(()=>requestAnimationFrame(()=>{bars[i].style.transition=`width ${DUR}ms linear`;bars[i].style.width='100%'})); timer=setTimeout(()=>show(i+1),DUR)} else bars[i].style.width='100%'};
+    clearTimeout(timer); paused=false; if(i<slides.length-1) run(i,DUR); else bars[i].style.width='100%'};
+  // press and hold pauses the card (like phone stories); letting go continues (Aleksandrs 21 Dec 2026)
+  const pause=()=>{if(paused||cur>=slides.length-1)return; paused=true; clearTimeout(timer); const b=bars[cur], pw=b.parentElement.getBoundingClientRect().width||1;
+    const w=b.getBoundingClientRect().width/pw*100; b.style.transition='none'; b.style.width=w+'%'; left=Math.max(300,left-(performance.now()-started))};
+  const resume=()=>{if(!paused)return; paused=false; run(cur,left)};
   const close=()=>{clearTimeout(timer); dlg.remove(); document.body.style.overflow=''; removeEventListener('keydown',key); document.querySelector('.wrapbtn')?.focus()};
   const key=e=>{if(e.key==='Escape')close(); else if(e.key==='ArrowRight'||e.key===' ')show(cur+1); else if(e.key==='ArrowLeft')show(cur-1)};
   addEventListener('keydown',key);
   dlg.querySelector('.wx').onclick=close; dlg.querySelector('.wclose2').onclick=close; dlg.querySelector('.wagain').onclick=e=>{e.stopPropagation();show(0)};
-  dlg.querySelector('.wstage').addEventListener('click',e=>{if(e.target.closest('button,a'))return; const r=dlg.getBoundingClientRect(); show(e.clientX<r.left+r.width*0.3?cur-1:cur+1)});
+  const st=dlg.querySelector('.wstage');
+  st.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return; held=false; clearTimeout(holdT); holdT=setTimeout(()=>{held=true;pause()},220)});
+  const up=()=>{clearTimeout(holdT); if(held){held=false; skipClick=true; resume()}};
+  ['pointerup','pointercancel','pointerleave'].forEach(t=>st.addEventListener(t,up));
+  dlg.addEventListener('contextmenu',e=>e.preventDefault());
+  st.addEventListener('click',e=>{if(skipClick){skipClick=false;return} if(e.target.closest('button,a'))return; const r=dlg.getBoundingClientRect(); show(e.clientX<r.left+r.width*0.3?cur-1:cur+1)});
   show(0); dlg.querySelector('.wx').focus();
 }
 /* ---------------- upsets ---------------- */
