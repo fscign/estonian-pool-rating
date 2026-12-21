@@ -896,7 +896,7 @@ function drawRes(id){
   // racks box: rack games only; with the 14.1 filter it shows real points
   const rw=pts?rows.reduce((s,r)=>s+r.dw,0):rows.filter(r=>!is141(r)).reduce((s,r)=>s+r.w,0), rl=pts?rows.reduce((s,r)=>s+r.dl,0):rows.filter(r=>!is141(r)).reduce((s,r)=>s+r.l,0);
   const recent=PS.per==='all'?all.filter(r=>r.m[0]>=yearsAgo(5)):all;   // best/worst boxes: with period "All" only the last 5 years (Aleksandrs 16 Nov)
-  const perfs=recent.filter(r=>r.perf!=null&&(pts||!is141(r)));   /* best/worst match: 14.1 only with the 14.1 filter */ const best=perfs.reduce((x,r)=>!x||r.perf>x.perf?r:x,null), worst=perfs.reduce((x,r)=>!x||r.perf<x.perf?r:x,null);
+  const perfs=recent.filter(r=>r.perf!=null&&(pts||!is141(r))&&(is141(r)||Math.max(r.dw,r.dl)>=5));   /* races to 5+ only (Aleksandrs 21 Dec) */   /* best/worst match: 14.1 only with the 14.1 filter */ const best=perfs.reduce((x,r)=>!x||r.perf>x.perf?r:x,null), worst=perfs.reduce((x,r)=>!x||r.perf<x.perf?r:x,null);
   const TT={}; recent.forEach(r=>{const x=TT[r.m[1]]||(TT[r.m[1]]={tid:r.m[1],w:0,l:0,dw:0,dl:0,g:[]}); x.w+=r.w; x.l+=r.l; x.dw+=r.dw; x.dl+=r.dl;
     x.g.push([r.or, r.w+r.l])});
   const tperf=x=>{const W=x.w||0.5, N=(x.w||0.5)+(x.l||0.5); let lo=0,hi=1600; for(let k=0;k<40;k++){const mid=(lo+hi)/2; const e=x.g.reduce((s,[ro,n])=>s+n/(1+Math.pow(2,(ro-mid)/100)),0)*N/(x.w+x.l); if(e<W)lo=mid;else hi=mid} return Math.round((lo+hi)/2)};
