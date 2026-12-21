@@ -55,6 +55,10 @@ if FARGO_BLEND:
         FT[i] = c[0][0]; WF[i] = min(c[0][1], 500) * (1 - _racks_all[i] / 200)
     print('FargoRate pull for', int((WF > 0).sum()), 'players not established here')
 OFFS = [0.0]   # anchored minus solver scale, updated after each solve
+# Latvian newcomer point (Aleksandrs 21 Dec 2026): with the FargoRate pull the level is fixed by FargoRate, so the Latvian group
+# no longer has to be the fixed point at 0. Its average now follows its own players like every other country; before, Latvian
+# newcomers were pulled towards about 0 on the final scale (a 20-rack Latvian could show a rating below 0).
+FLOAT_LV = FARGO_BLEND and WF.sum() > 0
 
 # Newcomer prior: a player is pulled (3 virtual racks won and lost) towards the average of his own group.
 # Latvians and foreign players get separate group averages, so strong foreign BPL players do not lift the
@@ -68,12 +72,14 @@ def solve(upto_ord, r0=None, prior_mu=0.0, iters=400, mu_f=None):
     active = np.zeros(N, bool); active[a] = True; active[b] = True
     mu_g = np.zeros(NG) if mu_f is None else np.array(mu_f, float).copy()
     n = wa + wb
+    fl = FLOAT_LV and int((WF[active] > 0).sum()) >= 20   # early months with few FargoRate players keep the Latvian group as the fixed point
+    solve.fl = fl
     for _ in range(iters):
         p = 1 / (1 + np.exp(-K * (r[a] - r[b])))           # P(a wins a rack)
         ga = w * (wa - n * p); h = w * n * p * (1 - p) * K
         g = np.bincount(a, ga, N) - np.bincount(b, ga, N)
         H = np.bincount(a, h, N) + np.bincount(b, h, N)
-        mu = np.where(LV, prior_mu, mu_g[GRP])
+        mu = mu_g[GRP] if fl else np.where(LV, prior_mu, mu_g[GRP])
         pp = 1 / (1 + np.exp(-K * (r - mu)))
         gp = CORE_PR - 2 * CORE_PR * pp; hp = 2 * CORE_PR * pp * (1 - pp) * K
         g += gp; H += hp
@@ -88,13 +94,15 @@ def solve(upto_ord, r0=None, prior_mu=0.0, iters=400, mu_f=None):
         al, af = active & LV, active & ~LV
         if FARGO_BLEND:   # FargoRate pulls fix an absolute level too, so the common shift has to respect them (else it fights them)
             pf = 1 / (1 + np.exp(-K * (r - (FT - OFFS[0])))); gf = WF - 2 * WF * pf; hf = 2 * WF * pf * (1 - pf) * K
-            shift = float(np.clip((gp[al].sum() + gf[active].sum()) / (hp[al].sum() + hf[active].sum()), -60, 60)) if al.any() else 0.0
+            shift = float(np.clip(gf[active].sum() / hf[active].sum(), -60, 60)) if fl else float(np.clip((gp[al].sum() + gf[active].sum()) / (hp[al].sum() + hf[active].sum()), -60, 60)) if al.any() else 0.0
         else:
             shift = float(np.clip(gp[al].sum() / hp[al].sum(), -60, 60)) if al.any() else 0.0
         r[active] += shift
         # each foreign country's average follows its own active players
-        sg = np.bincount(GRP[af], -gp[af], NG); sh = np.bincount(GRP[af], hp[af], NG)
-        dmg = np.where(sh > 0, np.clip(sg / np.where(sh > 0, sh, 1), -60, 60), 0.0); dmg[0] = 0.0
+        gq = active if fl else af   # with FLOAT_LV the Latvian group (0) follows its players too
+        sg = np.bincount(GRP[gq], -gp[gq], NG); sh = np.bincount(GRP[gq], hp[gq], NG)
+        dmg = np.where(sh > 0, np.clip(sg / np.where(sh > 0, sh, 1), -60, 60), 0.0)
+        if not fl: dmg[0] = 0.0
         mu_g += dmg; dmf = float(np.abs(dmg).max())
         if np.abs(step).max() < 0.005 and abs(shift) < 0.005 and dmf < 0.02: break
     nr = NR[sel]
@@ -112,7 +120,7 @@ def refit(rc, upto_ord, prior_mu=0.0, iters=60):
     sel = dates <= upto_ord
     a, b, wa, wb = A[sel], B[sel], WA[sel], WB[sel]
     w = 0.5 ** (((upto_ord - dates[sel]) / 365.25) / HALF_LIFE_Y); n = wa + wb
-    mu = np.where(LV, prior_mu, solve.mu_f[GRP])
+    mu = solve.mu_f[GRP] if solve.fl else np.where(LV, prior_mu, solve.mu_f[GRP])
     r = rc.copy(); ra_o, rb_o = rc[b], rc[a]
     for _ in range(iters):
         pa = 1 / (1 + np.exp(-K * (r[a] - ra_o))); pb = 1 / (1 + np.exp(-K * (r[b] - rb_o)))
@@ -150,7 +158,7 @@ if FARGO_BLEND:   # the FargoRate pull needs the anchored scale: solve again wit
 print('reference players', len(QF))
 print('newcomer pull point on the anchored scale:', round(offset))
 final = r + offset
-print('offset', round(offset, 1), 'newcomer points by country', {k: round(solve.mu_f[v] + offset) for k, v in _cc.items() if k in ('S-EST', 'S-LIT', 'FIN', 'SWE', 'NOR', 'DEN', 'GER', 'POL')})
+print('offset', round(offset, 1), 'Latvian newcomer point', round((solve.mu_f[0] if solve.fl else 0) + offset), 'newcomer points by country', {k: round(solve.mu_f[v] + offset) for k, v in _cc.items() if k in ('S-EST', 'S-LIT', 'FIN', 'SWE', 'NOR', 'DEN', 'GER', 'POL')})
 print('reference check (FargoRate, ours):', [(pl[i][1], f, round(final[i])) for i, f in QF if f >= 700])
 
 # current ratings table
