@@ -1071,7 +1071,7 @@ const WTX={
   won:'You won',ofm:n=>`of ${n} matches`,rackPct:p=>`and ${p}% of all racks`,
   journey:'Your rating',from:(a,b)=>`from ${a} at the start of the year to ${b} at the end`,up:d=>`+${d} this year`,down:d=>`${d} this year`,flat:'Same as a year ago',
   bestWin:'Best win of the year',chance:p=>`${p}% chance to win, and you did`,noUpset:'Strongest opponent you beat',
-  placeL:'place in Estonia',oppL:'different opponents',
+  tourL:n=>n===1?'tournament':'tournaments',streak:n=>`Longest streak: ${n} wins in a row`,oppL:'different opponents',
   rival:'Your rival of the year',rivalSub:(n,w,l)=>`${n} matches, you lead ${w}:${l}`,rivalSubL:(n,w,l)=>`${n} matches, ${w}:${l}`,
   bestT:'Best tournament',perf:p=>`performance ${p}`,
   month:'Busiest month',mSub:n=>`${n} matches`,game:'Favourite game',gSub:n=>`${n} racks`,
@@ -1082,7 +1082,7 @@ const WTX={
   won:'Sa võitsid',ofm:n=>`võitu ${n} mängust`,rackPct:p=>`ja ${p}% kõigist partiidest`,
   journey:'Sinu reiting',from:(a,b)=>`aasta alguses ${a}, aasta lõpus ${b}`,up:d=>`+${d} sel aastal`,down:d=>`${d} sel aastal`,flat:'Sama mis aasta tagasi',
   bestWin:'Aasta parim võit',chance:p=>`võiduvõimalus ${p}%, ja sa võitsid`,noUpset:'Tugevaim vastane, keda võitsid',
-  placeL:'koht Eestis',oppL:'erinevat vastast',
+  tourL:n=>n===1?'turniir':'turniiri',streak:n=>`Pikim seeria: ${n} võitu järjest`,oppL:'erinevat vastast',
   rival:'Aasta rivaal',rivalSub:(n,w,l)=>`${n} mängu, sinu kasuks ${w}:${l}`,rivalSubL:(n,w,l)=>`${n} mängu, ${w}:${l}`,
   bestT:'Parim turniir',perf:p=>`tulemus ${p}`,
   month:'Kõige tihedam kuu',mSub:n=>`${n} mängu`,game:'Lemmikmäng',gSub:n=>`${n} partiid`,
@@ -1105,9 +1105,9 @@ function wrapData(id){
   if(up&&up.ch>=0.5) up={...rk.filter(r=>r.w>r.l&&r.or!=null).reduce((a,r)=>!a||r.or>a.or?r:a,null),ch:null};
   // rival: most matches against one opponent, races to 5+ only (same rule as the Stats rivalries)
   const op={}; R.filter(r=>r.g!=='14.1'&&Math.max(r.dw,r.dl)>=5).forEach(r=>{const x=op[r.o]||(op[r.o]={o:r.o,n:0,w:0,k:0}); x.n++; x.k+=r.w+r.l; if(r.w>r.l)x.w++});
-  // place in the home ranking at the end of the year (home players with 200+ racks who played this year) and different opponents (Aleksandrs 21 Dec 2026)
-  const endR=q=>(m1>=0?histIdx(q.id,m1):null)??q.r, me=PL[id];
-  const place=me.lv&&me.racks>=200?1+Object.values(PL).filter(q=>q.lv&&q.racks>=200&&q.id!==id&&(PM[q.id]||[]).some(m=>m[0]>=lo&&m[0]<=hi)&&(endR(q)>r1||(endR(q)===r1&&q.rs>me.rs))).length:null;   // same rounded rating: the more exact current rating decides
+  // tournaments played, different opponents and longest win streak, no ranking place (Aleksandrs 21 Dec 2026)
+  const nT=new Set(R.map(x=>x.m[1])).size;
+  let strk=0; {let c=0; R.slice().sort((a,b)=>a.m[0]-b.m[0]).forEach(x=>{c=x.w>x.l?c+1:0; if(c>strk)strk=c})}
   const nOpp=new Set(R.map(x=>x.o)).size;
   const riv=Object.values(op).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n||b.k-a.k)[0]||null;   // tie on matches: more racks played wins (Aleksandrs 17 Dec)
   // best tournament by performance (15+ racks), same method as the profile box
@@ -1129,7 +1129,7 @@ function wrapData(id){
   const mc=Array(12).fill(0); R.forEach(r=>mc[+String(r.m[0]).slice(4,6)-1]++); const bm=mc.indexOf(Math.max(...mc));
   const gc={}; R.forEach(r=>{gc[r.g]=(gc[r.g]||0)+(r.g==='14.1'?0:r.w+r.l)}); const fg=Object.entries(gc).sort((a,b)=>b[1]-a[1])[0];
   return {Y,n:R.length,won,rw:Math.round(rw),rl:Math.round(rl),racks:Math.round(rw+rl),tours:new Set(R.map(r=>r.m[1])).size,days:new Set(R.map(r=>r.m[0])).size,
-    r0:Math.round(r0),r1,line,up,riv,bt,mc,bm,fg,pods,place,nOpp};
+    r0:Math.round(r0),r1,line,up,riv,bt,mc,bm,fg,pods,nT,nOpp,strk};
 }
 function wrapInit(id){
   const W=wrapData(id), host=document.querySelector('.phead>div'); if(!W||!host) return;
@@ -1147,7 +1147,7 @@ function wrapOpen(id,W){
   S.push(`<div class="ws"><p class="wk">${esc(wt('played'))}</p><div class="wbig">${cnt(W.n)}</div><p class="wl">${esc(wt('matches'))}</p>
     <div class="wrow"><div>${cnt(W.racks,'wmid')}<span>${esc(wt('racks'))}</span></div><div>${cnt(W.tours,'wmid')}<span>${esc(wt('tours'))}</span></div></div><p class="wsub">${esc(wt('days',W.days))}</p></div>`);
   S.push(`<div class="ws"><p class="wk">${esc(wt('won'))}</p><div class="wring" style="--p:${pct}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="wrv" cx="60" cy="60" r="52" pathLength="100"/></svg><div><span class="wcnt wmid" data-to="${pct}">0</span><b>%</b></div></div>
-    <p class="wl">${W.won} ${esc(wt('ofm',W.n))}</p><p class="wsub">${esc(wt('rackPct',rp))}</p></div>`);
+    <p class="wl">${W.won} ${esc(wt('ofm',W.n))}</p><p class="wsub">${esc(wt('rackPct',rp))}</p>${W.strk>=3?`<p class="wsub">${esc(wt('streak',W.strk))}</p>`:''}</div>`);
   S.push(`<div class="ws"><p class="wk">${esc(wt('journey'))}</p><div class="wbig">${cnt(W.r1)}</div>${spark()}<p class="wdelta ${d>0?'up':d<0?'dn':''}">${esc(d>0?wt('up',d):d<0?wt('down',d):wt('flat'))}</p><p class="wsub">${esc(wt('from',W.r0,W.r1))}</p></div>`);
   if(W.up&&W.up.o!=null){const u=W.up; S.push(`<div class="ws"><p class="wk">${esc(wt(u.ch!=null?'bestWin':'noUpset'))}</p>${u.ch!=null?`<div class="wbig wacc">${u.ch<0.01?'&lt;1':Math.round(u.ch*100)}%</div><p class="wsub">${esc(wt('chance',u.ch<0.01?'<1':Math.round(u.ch*100)))}</p>`:''}
     <div class="wcard"><span class="wsc">${u.dw}:${u.dl}</span><span>${esc(pname(u.o))} <em>${u.or}</em></span><small>${esc(TO[u.m[1]].name)} · ${fmtD(u.m[0])}</small></div></div>`)}
@@ -1164,7 +1164,7 @@ function wrapOpen(id,W){
     ${W.fg?`<p class="wsub">${esc(wt('game'))}: <b>${esc(W.fg[0])}</b> · ${esc(wt('gSub',W.fg[1]))}</p>`:''}</div>`);
   S.push(`<div class="ws ws-sum"><p class="wk">${esc(wt('sum',W.Y))}</p><h2 class="wname">${nm}</h2>
     <div class="wgrid"><div><b>${num(W.n)}</b><span>${esc(wt('matches'))}</span></div><div><b>${pct}%</b><span>${esc(wt('won')).toLowerCase()}</span></div><div><b>${num(W.racks)}</b><span>${esc(wt('racks'))}</span></div><div><b>${W.r1}</b><span>${esc(d>0?wt('up',d):d<0?wt('down',d):wt('flat'))}</span></div>
-    ${W.pods.length?`<div><b>${W.pods.filter(x=>x.pl===1).length}</b><span>${esc(wt('winsL',W.pods.filter(x=>x.pl===1).length))}</span></div><div><b>${W.pods.length}</b><span>${esc(wt('podL',W.pods.length))}</span></div>`:''}${W.place?`<div><b>#${W.place}</b><span>${esc(wt('placeL'))}</span></div>`:''}<div><b>${num(W.nOpp)}</b><span>${esc(wt('oppL'))}</span></div>${W.bt?`<div class="w2"><b>${esc(TO[W.bt.tid].name)}</b><span>${esc(wt('bestT'))}</span></div>`:''}</div>
+    ${W.pods.length?`<div><b>${W.pods.filter(x=>x.pl===1).length}</b><span>${esc(wt('winsL',W.pods.filter(x=>x.pl===1).length))}</span></div><div><b>${W.pods.length}</b><span>${esc(wt('podL',W.pods.length))}</span></div>`:''}<div><b>${num(W.nT)}</b><span>${esc(wt('tourL',W.nT))}</span></div><div><b>${num(W.nOpp)}</b><span>${esc(wt('oppL'))}</span></div>${W.bt?`<div class="w2"><b>${esc(TO[W.bt.tid].name)}</b><span>${esc(wt('bestT'))}</span></div>`:''}</div>
     <p class="wbrand">ee.poolrating.eu</p><div class="wacts"><button type="button" class="wagain">${esc(wt('again'))}</button><button type="button" class="wclose2">${esc(wt('close'))}</button></div></div>`);
   const dlg=document.createElement('div'); dlg.className='ywrap'; dlg.setAttribute('role','dialog'); dlg.setAttribute('aria-modal','true'); dlg.setAttribute('aria-label',wt('lbl'));
   dlg.innerHTML=`<div class="wbarbox">${S.map(()=>'<i><b></b></i>').join('')}</div><button type="button" class="wx" aria-label="${esc(wt('close'))}">×</button><div class="wstage">${S.join('')}</div>`;
