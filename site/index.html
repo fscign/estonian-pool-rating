@@ -67,7 +67,7 @@
 @media (prefers-reduced-motion: reduce){.wm{animation:none!important;transform:none!important}}
 .wwon{margin:0;padding:0;list-style:none;font:15px/1.35 system-ui,sans-serif}.wwon li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 0;border-top:1px solid rgba(255,255,255,.18)}.wwon .wmore{opacity:.7}
 .wbrand{margin:10px 0 0;font-size:15px;font-weight:700;color:#F5C400}
-.wacts{display:flex;gap:10px;margin-top:6px}.wacts button{font:600 15px var(--f-display);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#000}.wacts .wagain{background:#F5C400}
+.wacts{display:flex;gap:10px;margin-top:6px}.wshare .wshr{background:#F5C400}.wshare .wsave{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}.wacts button{font:600 15px var(--f-display);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#000}.wacts .wagain{background:#F5C400}
 @media (prefers-reduced-motion: reduce){.ws>*,.ws.on>*,.wdots i,.wbars i,.wspark path,.wspark circle,.wring .wrv,.ws-cover .wball{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.wring .wrv{stroke-dashoffset:calc(100 - var(--p))!important}}
 #pcust{gap:8px}#pcust input{min-width:9.5em}@media(max-width:600px){#pcust{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr}#pcust[hidden]{display:none!important}#pcust input{min-width:0;width:100%}}</style>
 <title>Estonian Pool Rating</title>
@@ -1066,7 +1066,7 @@ function famePage(){
 const WRAP_YEAR=2026;   // the cards show 2026 only and stay up for sharing in January (Aleksandrs 21 Dec 2026)
 /* ---------------- year wrap-up (Aleksandrs 17-21 Dec 2026) ---------------- */
 const WTX={
- en:{podT:'Tournament podiums',winsL:n=>n===1?'tournament win':'tournament wins',podL:n=>n===1?'podium finish':'podium finishes',pl:['1st','2nd','3rd'],wonT:'Won',more:n=>`and ${n} more`,btn:y=>`Your ${y} in pool`,yours:y=>`Your ${y}`,intro:'A year at the table, in numbers.',tap:'Tap to continue',
+ en:{shareB:'Share',saveB:'Save image',shareT:y=>`My ${y} in pool`,podT:'Tournament podiums',winsL:n=>n===1?'tournament win':'tournament wins',podL:n=>n===1?'podium finish':'podium finishes',pl:['1st','2nd','3rd'],wonT:'Won',more:n=>`and ${n} more`,btn:y=>`Your ${y} in pool`,yours:y=>`Your ${y}`,intro:'A year at the table, in numbers.',tap:'Tap to continue',
   played:'You played',matches:'matches',racks:'racks',tours:'tournaments',days:n=>`on ${n} different days`,
   won:'You won',ofm:n=>`of ${n} matches`,rackPct:p=>`and ${p}% of all racks`,
   journey:'Your rating',from:(a,b)=>`from ${a} at the start of the year to ${b} at the end`,up:d=>`+${d} this year`,down:d=>`${d} this year`,flat:'Same as a year ago',
@@ -1077,7 +1077,7 @@ const WTX={
   month:'Busiest month',mSub:n=>`${n} matches`,game:'Favourite game',gSub:n=>`${n} racks`,
   sum:y=>`Your ${y} in one card`,close:'Close',again:'Watch again',lbl:'Year in pool',
   months:['January','February','March','April','May','June','July','August','September','October','November','December']},
- et:{podT:'Turniiride poodiumid',winsL:n=>n===1?'turniirivõit':'turniirivõitu',podL:n=>n===1?'poodiumikoht':'poodiumikohta',pl:['1. koht','2. koht','3. koht'],wonT:'Võitsid',more:n=>`ja veel ${n}`,btn:y=>`Sinu ${y}. aasta piljardis`,yours:y=>`Sinu ${y}`,intro:'Aasta piljardilaua taga numbrites.',tap:'Puuduta, et jätkata',
+ et:{shareB:'Jaga',saveB:'Salvesta pilt',shareT:y=>`Minu ${y}. aasta piljardis`,podT:'Turniiride poodiumid',winsL:n=>n===1?'turniirivõit':'turniirivõitu',podL:n=>n===1?'poodiumikoht':'poodiumikohta',pl:['1. koht','2. koht','3. koht'],wonT:'Võitsid',more:n=>`ja veel ${n}`,btn:y=>`Sinu ${y}. aasta piljardis`,yours:y=>`Sinu ${y}`,intro:'Aasta piljardilaua taga numbrites.',tap:'Puuduta, et jätkata',
   played:'Sa mängisid',matches:'mängu',racks:'partiid',tours:'turniiril',days:n=>`${n} erineval päeval`,
   won:'Sa võitsid',ofm:n=>`võitu ${n} mängust`,rackPct:p=>`ja ${p}% kõigist partiidest`,
   journey:'Sinu reiting',from:(a,b)=>`aasta alguses ${a}, aasta lõpus ${b}`,up:d=>`+${d} sel aastal`,down:d=>`${d} sel aastal`,flat:'Sama mis aasta tagasi',
@@ -1136,6 +1136,33 @@ function wrapInit(id){
   const b=document.createElement('button'); b.type='button'; b.className='wrapbtn'; b.innerHTML=`<span class="wb8">8</span>${esc(wt('btn',W.Y))}`;
   b.onclick=()=>wrapOpen(id,W); host.appendChild(b);
 }
+async function wrapImage(id,W){
+  const c=document.createElement('canvas'); c.width=1080; c.height=1350; const x=c.getContext('2d');
+  const fam=(getComputedStyle(document.body).getPropertyValue('--f-display')||'sans-serif').trim();
+  try{await document.fonts.ready}catch(_){}
+  const sum=document.querySelector('.ws-sum'), bg=sum?getComputedStyle(sum).backgroundColor:'#0072CE';
+  const acc=getComputedStyle(document.querySelector('.wbrand')||document.body).color||'#F5C400';
+  x.fillStyle=bg; x.fillRect(0,0,1080,1350);
+  const fit=(t,w,size,wt)=>{let s=size; do{x.font=`${wt} ${s}px ${fam}`; if(x.measureText(t).width<=w) break; s-=2}while(s>18); return s};
+  x.fillStyle='#fff'; x.textBaseline='alphabetic';
+  x.font=`600 34px ${fam}`; x.globalAlpha=.85; x.fillText(wt('lbl')+' · '+W.Y,84,120); x.globalAlpha=1;
+  const nm=PL[id].first+' '+PL[id].last; fit(nm,912,96,800); x.fillText(nm,84,230);
+  const d=W.r1-W.r0, pct=Math.round(100*W.won/W.n), w1=W.pods.filter(p=>p.pl===1).length;
+  const cells=[[num(W.n),wt('matches')],[pct+'%',wt('won').toLowerCase()],[num(W.racks),wt('racks')],[String(W.r1),d>0?wt('up',d):d<0?wt('down',d):wt('flat')]];
+  if(W.pods.length) cells.push([String(w1),wt('winsL',w1)],[String(W.pods.length),wt('podL',W.pods.length)]);
+  if(W.nT!=null) cells.push([num(W.nT),wt('tourL',W.nT)]); if(W.nOpp!=null) cells.push([num(W.nOpp),wt('oppL')]);
+  const cw=444, ch=170, gx=24, gy=22, top=290;
+  cells.slice(0,8).forEach((cl,i)=>{const cx=84+(i%2)*(cw+gx), cy=top+Math.floor(i/2)*(ch+gy);
+    x.fillStyle='rgba(0,0,0,.25)'; x.beginPath(); x.roundRect?x.roundRect(cx,cy,cw,ch,22):x.rect(cx,cy,cw,ch); x.fill();
+    x.fillStyle='#fff'; fit(cl[0],cw-56,92,800); x.fillText(cl[0],cx+28,cy+100);
+    x.globalAlpha=.85; fit(cl[1],cw-56,30,500); x.fillText(cl[1],cx+28,cy+145); x.globalAlpha=1});
+  const rows=Math.ceil(Math.min(cells.length,8)/2), by=top+rows*(ch+gy)+20;
+  if(W.bt&&by<1130){x.fillStyle='rgba(0,0,0,.25)'; x.beginPath(); x.roundRect?x.roundRect(84,by,912,130,22):x.rect(84,by,912,130); x.fill();
+    x.fillStyle='#fff'; x.globalAlpha=.85; x.font=`500 28px ${fam}`; x.fillText(wt('bestT'),112,by+44); x.globalAlpha=1;
+    const tn=TO[W.bt.tid].name; fit(tn,856,44,700); x.fillText(tn,112,by+100)}
+  x.fillStyle=acc; x.font=`800 54px ${fam}`; x.fillText('ee.poolrating.eu',84,1270);
+  return await new Promise(r=>c.toBlob(r,'image/png'));
+}
 function wrapOpen(id,W){
   const nm=esc(PL[id].first+' '+PL[id].last), pct=Math.round(100*W.won/W.n), rp=W.racks?Math.round(100*W.rw/W.racks):0, d=W.r1-W.r0;
   const cnt=(v,cls='')=>`<span class="wcnt ${cls}" data-to="${v}">0</span>`;
@@ -1165,7 +1192,7 @@ function wrapOpen(id,W){
   S.push(`<div class="ws ws-sum"><p class="wk">${esc(wt('sum',W.Y))}</p><h2 class="wname">${nm}</h2>
     <div class="wgrid"><div><b>${num(W.n)}</b><span>${esc(wt('matches'))}</span></div><div><b>${pct}%</b><span>${esc(wt('won')).toLowerCase()}</span></div><div><b>${num(W.racks)}</b><span>${esc(wt('racks'))}</span></div><div><b>${W.r1}</b><span>${esc(d>0?wt('up',d):d<0?wt('down',d):wt('flat'))}</span></div>
     ${W.pods.length?`<div><b>${W.pods.filter(x=>x.pl===1).length}</b><span>${esc(wt('winsL',W.pods.filter(x=>x.pl===1).length))}</span></div><div><b>${W.pods.length}</b><span>${esc(wt('podL',W.pods.length))}</span></div>`:''}<div><b>${num(W.nT)}</b><span>${esc(wt('tourL',W.nT))}</span></div><div><b>${num(W.nOpp)}</b><span>${esc(wt('oppL'))}</span></div>${W.bt?`<div class="w2"><b>${esc(TO[W.bt.tid].name)}</b><span>${esc(wt('bestT'))}</span></div>`:''}</div>
-    <p class="wbrand">ee.poolrating.eu</p><div class="wacts"><button type="button" class="wagain">${esc(wt('again'))}</button><button type="button" class="wclose2">${esc(wt('close'))}</button></div></div>`);
+    <p class="wbrand">ee.poolrating.eu</p><div class="wacts"><button type="button" class="wagain">${esc(wt('again'))}</button><button type="button" class="wclose2">${esc(wt('close'))}</button></div><div class="wacts wshare"><button type="button" class="wshr">${esc(wt('shareB'))}</button><button type="button" class="wsave">${esc(wt('saveB'))}</button></div></div>`);
   const dlg=document.createElement('div'); dlg.className='ywrap'; dlg.setAttribute('role','dialog'); dlg.setAttribute('aria-modal','true'); dlg.setAttribute('aria-label',wt('lbl'));
   dlg.innerHTML=`<div class="wbarbox">${S.map(()=>'<i><b></b></i>').join('')}</div><button type="button" class="wx" aria-label="${esc(wt('close'))}">×</button><div class="wstage">${S.join('')}</div>`;
   document.body.appendChild(dlg); document.body.style.overflow='hidden';
@@ -1186,6 +1213,21 @@ function wrapOpen(id,W){
   const key=e=>{if(e.key==='Escape')close(); else if(e.key==='ArrowRight'||e.key===' ')show(cur+1); else if(e.key==='ArrowLeft')show(cur-1)};
   addEventListener('keydown',key);
   dlg.querySelector('.wx').onclick=close; dlg.querySelector('.wclose2').onclick=close; dlg.querySelector('.wagain').onclick=e=>{e.stopPropagation();show(0)};
+  // share the player's profile link (with the year card picture where the phone allows it) or save the picture (Aleksandrs 21 Dec 2026)
+  const link=location.origin+location.pathname+'#p'+id, fname='pool-'+W.Y+'-'+String(PL[id].last||id).replace(/[^\p{L}0-9]+/gu,'-')+'.png';
+  const getFile=async()=>new File([await wrapImage(id,W)],fname,{type:'image/png'});
+  dlg.querySelector('.wshr').onclick=async e=>{e.stopPropagation(); pause();
+    try{ let f=null; try{f=await getFile()}catch(_){}
+      const data={title:wt('shareT',W.Y),text:wt('shareT',W.Y)+' · '+link,url:link};
+      if(f&&navigator.canShare&&navigator.canShare({files:[f]})) await navigator.share({files:[f],text:data.text});
+      else if(navigator.share) await navigator.share(data);
+      else {await navigator.clipboard.writeText(link); e.target.textContent='✓ '+link.replace(/^https?:\/\//,'');}
+    }catch(_){} };
+  dlg.querySelector('.wsave').onclick=async e=>{e.stopPropagation(); pause();
+    try{ const f=await getFile();
+      if(navigator.canShare&&navigator.canShare({files:[f]})&&/iPhone|iPad|Android/i.test(navigator.userAgent)) {await navigator.share({files:[f]}); return}
+      const u=URL.createObjectURL(f), a=document.createElement('a'); a.href=u; a.download=fname; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u),4000);
+    }catch(_){} };
   const st=dlg.querySelector('.wstage');
   st.addEventListener('pointerdown',e=>{if(e.target.closest('button,a'))return; held=false; clearTimeout(holdT); holdT=setTimeout(()=>{held=true;pause()},220)});
   const up=()=>{clearTimeout(holdT); if(held){held=false; skipClick=true; resume()}};
