@@ -2498,6 +2498,27 @@
    "stage": "late",
    "note": "Aleksejs Grigoļunovičs / Alex Grigolyunovich (WNT junior events): same person (Aleksandrs, 21 Dec 2026)",
    "date": "2026-12-21"
+  },
+  {
+   "keep": "60892",
+   "merge": "6500009509",
+   "stage": "late",
+   "note": "Niklāvs Jakobijs / Niklāvs Oto Jakobijs: same person (Aleksandrs, 21 Dec 2026)",
+   "date": "2026-12-21"
+  },
+  {
+   "keep": "10583",
+   "merge": "6500012220",
+   "stage": "late",
+   "note": "Artūrs Ļannijs / Arthur Lyanniy (EPBF): same person (Aleksandrs, 21 Dec 2026)",
+   "date": "2026-12-21"
+  },
+  {
+   "keep": "10244",
+   "merge": "6500012283",
+   "stage": "late",
+   "note": "Kristofers Darbi / Kristafors Darbi (EPBF): same person (Aleksandrs, 21 Dec 2026)",
+   "date": "2026-12-21"
   }
  ],
  "cs_links": {
@@ -3211,6 +3232,10 @@
   {
    "date": "2026-12-21",
    "what": "Latvian move review: Grigoļunovičs merge, Sproģis Latvian, 4 wrong Latvian flags not shown"
+  },
+  {
+   "date": "2026-12-21",
+   "what": "Latvian move review: 3 more merges (Jakobijs, Ļannijs, Darbi)"
   }
  ],
  "dup_review": [],
