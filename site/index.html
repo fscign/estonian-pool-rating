@@ -36,8 +36,8 @@
 .wname{font-size:clamp(34px,10vw,54px);line-height:1;font-weight:800;color:inherit}
 .wrow{display:flex;gap:28px;margin-top:18px}.wrow div{display:flex;flex-direction:column}.wrow span:last-child{font-size:17px;opacity:.8}
 .wmid{font-size:48px;font-weight:800;line-height:1}
-.wball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555 0,#000 45%);display:grid;place-items:center;margin-bottom:26px}
-.wball span{width:56px;height:56px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:30px;font-weight:800}
+.wball{width:120px;height:120px;border-radius:50%;background:#0b0b0b;display:grid;place-items:center;margin-bottom:26px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.wball span{width:60px;height:60px;border-radius:50%;background:#fff;color:#0b0b0b;display:grid;place-items:center;font:800 34px/1 var(--f-display)}
 .ws-cover.on .wball{animation:wroll 1.1s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes wroll{from{transform:translateX(-140%) rotate(-360deg);opacity:1}to{transform:none;opacity:1}}
 .wring{position:relative;width:220px;height:220px}.wring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -1090,13 +1090,14 @@ const wt=(k,...a)=>{const v=(WTX[LANG]||WTX.en)[k];return typeof v==='function'?
 function wrapData(id){
   const Y=WRAP_YEAR, lo=Y*10000, hi=Y*10000+1231;
   const ms=(PM[id]||[]).filter(m=>m[0]>=lo&&m[0]<=hi); if(ms.length<10) return null;
+  const m1=D.months.indexOf(Y+'-12'), YR=(m1>=0?histIdx(id,m1):null)??PL[id].r;   // the player at his end-of-year level, opponents at the time (Aleksandrs 21 Dec 2026)
   const R=ms.map(m=>{const me=m[2]===id,o=me?m[3]:m[2],w=me?m[4]:m[5],l=me?m[5]:m[4],dw=me?m[7]:m[8],dl=me?m[8]:m[7],g=TO[m[1]].game,mi=monthIdx(m[0])-1;
-    return {m,o,w,l,dw,dl,g,or:(mi>=0?histIdx(o,mi):null)??(PL[o]?PL[o].r:null),mr:(mi>=0?histIdx(id,mi):null)??PL[id].r}});
+    return {m,o,w,l,dw,dl,g,or:(mi>=0?histIdx(o,mi):null)??(PL[o]?PL[o].r:null),mr:YR}});
   const rk=R.filter(r=>r.g!=='14.1'), won=R.filter(r=>r.w>r.l).length;
   const rw=rk.reduce((s,r)=>s+r.w,0), rl=rk.reduce((s,r)=>s+r.l,0);
   // rating line: the end of last year, then every month of this year
   const m0=D.months.indexOf((Y-1)+'-12'), line=[]; for(let i=Math.max(0,m0);i<D.months.length&&D.months[i]<=Y+'-12';i++){const v=histIdx(id,i); if(v!=null) line.push(v)}
-  const m1=D.months.indexOf(Y+'-12'), r0=(m0>=0?histIdx(id,m0):null)??line[0]??PL[id].r, r1=(m1>=0?histIdx(id,m1):null)??PL[id].r;   // rating at the end of the year
+  const r0=(m0>=0?histIdx(id,m0):null)??line[0]??PL[id].r, r1=(m1>=0?histIdx(id,m1):null)??PL[id].r;   // rating at the end of the year
   // best win: lowest chance among wins in races to 4+ (14.1 left out), else the strongest beaten opponent
   let up=null; rk.filter(r=>r.w>r.l&&Math.round(r.w)>=4&&r.or!=null).forEach(r=>{const p=1/(1+Math.pow(2,(r.or-r.mr)/100)), ch=raceWin(p,Math.round(r.w)); if(!up||ch<up.ch) up={...r,ch}});
   if(up&&up.ch>=0.5) up={...rk.filter(r=>r.w>r.l&&r.or!=null).reduce((a,r)=>!a||r.or>a.or?r:a,null),ch:null};
