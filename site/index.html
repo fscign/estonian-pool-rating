@@ -9,6 +9,66 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://ee.poolrating.eu/"><meta property="og:image" content="https://ee.poolrating.eu/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Eesti piljardireiting, ee.poolrating.eu"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23111'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23fff'/%3E%3Ctext x='32' y='42' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='29' text-anchor='middle' fill='%23111'%3E8%3C/text%3E%3C/svg%3E">
 <style>[hidden]{display:none!important}
+.wrapbtn{margin-top:12px;display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--f-display);letter-spacing:.02em;padding:10px 16px 10px 10px;border-radius:999px;border:0;background:#0072CE;color:#fff;cursor:pointer}
+.wrapbtn:hover{background:#005fae}.wrapbtn:focus-visible{outline:3px solid #F5C400;outline-offset:2px}
+.wb8{width:24px;height:24px;border-radius:50%;background:#000;display:grid;place-items:center;font-size:12px;box-shadow:inset 0 0 0 5px #000,inset 0 0 0 12px #fff;color:#000}
+.ywrap{position:fixed;inset:0;z-index:1000;background:#000;color:#fff;display:flex;flex-direction:column;font-family:var(--f-display);user-select:none}
+.wbarbox{display:flex;gap:5px;padding:14px 16px 0;max-width:520px;width:100%;margin:0 auto;box-sizing:border-box}
+.wbarbox i{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.28);overflow:hidden}.wbarbox b{display:block;height:100%;width:0;background:#fff}
+.wx{position:absolute;top:24px;right:14px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(120,120,120,.45);color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2}
+.wstage{position:relative;flex:1;max-width:520px;width:100%;margin:0 auto;cursor:pointer}
+.ws{position:absolute;inset:0;padding:56px 28px 40px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:10px;opacity:0;visibility:hidden;transition:opacity .35s}
+.ws.on{opacity:1;visibility:visible}
+.ws:nth-child(3n+1){background:#0072CE}
+.ws:nth-child(3n+2){background:#000}
+.ws:nth-child(3n){background:#fff;color:#000}
+.ws-cover{background:#0072CE!important;align-items:flex-start}.ws-sum{background:#0072CE!important}
+.ws>*{transform:translateY(24px);opacity:0}
+.ws.on>*{animation:wup .6s cubic-bezier(.2,.8,.2,1) forwards}
+.ws.on>*:nth-child(2){animation-delay:.12s}.ws.on>*:nth-child(3){animation-delay:.24s}.ws.on>*:nth-child(4){animation-delay:.36s}.ws.on>*:nth-child(5){animation-delay:.48s}.ws.on>*:nth-child(6){animation-delay:.6s}
+@keyframes wup{to{transform:none;opacity:1}}
+.wk{margin:0;font-size:22px;font-weight:600;opacity:.85}
+.wbig{font-size:clamp(88px,26vw,150px);font-weight:800;line-height:.9;letter-spacing:-.02em}
+.wacc{color:#F5C400}.ws:nth-child(3n) .wacc{color:#0072CE}
+.wyear{font-size:clamp(110px,34vw,190px);font-weight:800;line-height:.85;letter-spacing:-.03em;color:#fff}
+.wl{margin:0;font-size:26px;font-weight:700}.wsub{margin:6px 0 0;font-size:18px;opacity:.85;font-family:system-ui,sans-serif}
+.wtap{margin-top:40px;font-size:14px;opacity:.7;font-family:system-ui,sans-serif}
+.wname{font-size:clamp(34px,10vw,54px);line-height:1;font-weight:800;color:inherit}
+.wrow{display:flex;gap:28px;margin-top:18px}.wrow div{display:flex;flex-direction:column}.wrow span:last-child{font-size:17px;opacity:.8}
+.wmid{font-size:48px;font-weight:800;line-height:1}
+.wball{width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#555 0,#000 45%);display:grid;place-items:center;margin-bottom:26px}
+.wball span{width:56px;height:56px;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;font-size:30px;font-weight:800}
+.ws-cover.on .wball{animation:wroll 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes wroll{from{transform:translateX(-140%) rotate(-360deg);opacity:1}to{transform:none;opacity:1}}
+.wring{position:relative;width:220px;height:220px}.wring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.wring circle{fill:none;stroke:rgba(255,255,255,.18);stroke-width:12}.ws:nth-child(3n) .wring circle{stroke:#e6e6e6}
+.wring .wrv{stroke:#F5C400;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100}.ws:nth-child(3n) .wring .wrv{stroke:#0072CE}
+.ws.on .wrv{animation:wring 1.2s .3s cubic-bezier(.2,.8,.2,1) forwards}@keyframes wring{to{stroke-dashoffset:calc(100 - var(--p))}}
+.wring>div{position:absolute;inset:0;display:grid;place-items:center;grid-auto-flow:column;justify-content:center;align-items:center}.wring>div b{font-size:30px}
+.wspark{width:100%;max-width:340px;height:auto;margin:8px 0}.wspark path{fill:none;stroke:#F5C400;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.ws:nth-child(3n) .wspark path{stroke:#0072CE}.wspark circle{fill:#fff;opacity:0}.ws:nth-child(3n) .wspark circle{fill:#000}
+.ws.on .wspark path{animation:wdraw 1.6s .3s ease-out forwards}.ws.on .wspark circle{animation:wfade .3s 1.8s forwards}
+@keyframes wdraw{to{stroke-dashoffset:0}}@keyframes wfade{to{opacity:1}}
+.wdelta{margin:0;font-size:30px;font-weight:800}.wdelta.up{color:#5cc28c}.wdelta.dn{color:#e98679}.ws:nth-child(3n) .wdelta.up{color:#23704a}.ws:nth-child(3n) .wdelta.dn{color:#a3372d}
+.wcard{margin-top:16px;background:#fff;color:#000;border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}.ws:nth-child(3n) .wcard{background:#000;color:#fff}
+.wcard .wsc{font-size:44px;font-weight:800;color:#0072CE;line-height:1}.wcard span{font-size:22px;font-weight:700}.wcard em{font-style:normal;opacity:.6;font-weight:600}.wcard small{font-size:14px;opacity:.7;font-family:system-ui,sans-serif}
+.wdots{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:300px}.wdots i{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.25);transform:scale(0)}
+.ws:nth-child(3n) .wdots i{background:#ddd}.wdots i.w{background:#F5C400}.ws:nth-child(3n) .wdots i.w{background:#0072CE}
+.ws.on .wdots i{animation:wpop .35s calc(.4s + var(--i)*60ms) cubic-bezier(.3,1.6,.5,1) forwards}@keyframes wpop{to{transform:scale(1)}}
+.wbars{display:flex;align-items:flex-end;gap:6px;height:150px;margin:18px 0 8px}.wbars i{flex:1;height:var(--h);background:rgba(255,255,255,.3);border-radius:4px 4px 0 0;transform:scaleY(0);transform-origin:bottom}
+.ws:nth-child(3n) .wbars i{background:#ccc}.wbars i.on{background:#F5C400}.ws:nth-child(3n) .wbars i.on{background:#0072CE}
+.ws.on .wbars i{animation:wgrow .5s calc(.3s + var(--i)*50ms) ease-out forwards}@keyframes wgrow{to{transform:none}}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.wgrid div{background:rgba(0,0,0,.25);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.wgrid b{font-size:30px;line-height:1.05}.wgrid .w2{grid-column:1/-1}.wgrid .w2 b{font-size:20px}.wgrid span{font-size:14px;opacity:.85;font-family:system-ui,sans-serif}
+.wmed{display:flex;gap:18px;margin:16px 0 4px}.wm{display:flex;flex-direction:column;align-items:center;gap:4px;transform:scale(0)}
+.wm i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:24px;color:#000;box-shadow:inset 0 0 0 4px rgba(0,0,0,.15)}
+.wm1 i{background:#E3B83B}.wm2 i{background:#C9CED6}.wm3 i{background:#C8814B}.wm b{font-size:28px;line-height:1}.wm small{font-size:13px;opacity:.8;font-family:system-ui,sans-serif}
+.ws.on .wm{animation:wpop .45s calc(.5s + var(--i)*180ms) cubic-bezier(.3,1.6,.5,1) forwards}
+@media (prefers-reduced-motion: reduce){.wm{animation:none!important;transform:none!important}}
+.wwon{margin:0;padding:0;list-style:none;font:15px/1.35 system-ui,sans-serif}.wwon li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:3px 0;border-top:1px solid rgba(255,255,255,.18)}.wwon .wmore{opacity:.7}
+.wbrand{margin:10px 0 0;font-size:15px;font-weight:700;color:#F5C400}
+.wacts{display:flex;gap:10px;margin-top:6px}.wacts button{font:600 15px var(--f-display);border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:#fff;color:#000}.wacts .wagain{background:#F5C400}
+@media (prefers-reduced-motion: reduce){.ws>*,.ws.on>*,.wdots i,.wbars i,.wspark path,.wspark circle,.wring .wrv,.ws-cover .wball{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.wring .wrv{stroke-dashoffset:calc(100 - var(--p))!important}}
 #pcust{gap:8px}#pcust input{min-width:9.5em}@media(max-width:600px){#pcust{grid-column:1/-1;display:grid!important;grid-template-columns:1fr 1fr}#pcust[hidden]{display:none!important}#pcust input{min-width:0;width:100%}}</style>
 <title>Estonian Pool Rating</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -789,6 +849,7 @@ function player(id){
   $('#tsel').value=PS.tid;$('#gsel').value=PS.game;PS.wl='';
   bindStars(()=>{const b=document.querySelector('.phead [data-star]');const on=STARS.has(id);b.classList.toggle('on',on);b.textContent=on?'★':'☆';b.title=b.ariaLabel=t(on?'unstarTip':'starTip');b.setAttribute('aria-pressed',on)});
   drawChart(id);
+  wrapInit(id);
   loadHof(()=>{ if(curPlayer!==id||!$('#pmed')) return; const st={lc:false,rk:false}; const draw=()=>{const a=medCard(medalsOf(id,'lc'),st.lc,'medTitle','medmore'), b=medCard(medalsOf(id,'rk'),st.rk,'medTitleRK','medmorerk'); $('#pmed').innerHTML=a&&b?`<div class="medrow">${a}${b}</div>`:a+b; if($('#medmore')) $('#medmore').onclick=()=>{st.lc=!st.lc;draw()}; if($('#medmorerk')) $('#medmorerk').onclick=()=>{st.rk=!st.rk;draw()}}; draw() });
   const sync=()=>{$('#psel').value=PS.per;$('#custom').hidden=PS.per!=='custom';drawRes(id)};
   $('#psel').onchange=e=>{PS.per=e.target.value;sync()};
@@ -825,7 +886,7 @@ function drawRes(id){
   const [a,b]=perRange();
   let rows=(PM[id]||[]).filter(m=>m[0]>=a&&m[0]<=b&&(!PS.tid||m[1]==PS.tid)&&(!PS.game||TO[m[1]].game===PS.game)).map(m=>{
     const me=m[2]===id, opp=me?m[3]:m[2], w=me?m[4]:m[5], l=me?m[5]:m[4], dw=me?m[7]:m[8], dl=me?m[8]:m[7];
-    const or=PL[opp].r, perf=(w+l)>0?Math.round(or+100*Math.log2((w||0.5)/(l||0.5))):null;   // shutout: the zero side counts as half a rack
+    const mi=monthIdx(m[0])-1, or=(mi>=0?histIdx(opp,mi):null)??PL[opp].r, perf=(w+l)>0?Math.round(or+100*Math.log2((w||0.5)/(l||0.5))):null;   // shutout: the zero side counts as half a rack
     const age=(GENd-dnum(m[0]))/(365.25*864e5), wt=Math.pow(.5,age/2);
     return {m,opp,w,l,dw,dl,or,perf,wt};
   }).filter(r=>(!PS.wl||(PS.wl==='w'?r.w>r.l:r.w<r.l)));
@@ -837,7 +898,7 @@ function drawRes(id){
   const recent=PS.per==='all'?all.filter(r=>r.m[0]>=yearsAgo(5)):all;   // best/worst boxes: with period "All" only the last 5 years (Aleksandrs 16 Nov)
   const perfs=recent.filter(r=>r.perf!=null&&(pts||!is141(r)));   /* best/worst match: 14.1 only with the 14.1 filter */ const best=perfs.reduce((x,r)=>!x||r.perf>x.perf?r:x,null), worst=perfs.reduce((x,r)=>!x||r.perf<x.perf?r:x,null);
   const TT={}; recent.forEach(r=>{const x=TT[r.m[1]]||(TT[r.m[1]]={tid:r.m[1],w:0,l:0,dw:0,dl:0,g:[]}); x.w+=r.w; x.l+=r.l; x.dw+=r.dw; x.dl+=r.dl;
-    const mi=monthIdx(r.m[0])-1; x.g.push([(mi>=0?histIdx(r.opp,mi):null)??r.or, r.w+r.l])});
+    x.g.push([r.or, r.w+r.l])});
   const tperf=x=>{const W=x.w||0.5, N=(x.w||0.5)+(x.l||0.5); let lo=0,hi=1600; for(let k=0;k<40;k++){const mid=(lo+hi)/2; const e=x.g.reduce((s,[ro,n])=>s+n/(1+Math.pow(2,(ro-mid)/100)),0)*N/(x.w+x.l); if(e<W)lo=mid;else hi=mid} return Math.round((lo+hi)/2)};
   const TL=Object.values(TT).filter(x=>x.w+x.l>=15).map(x=>({...x,p:tperf(x)}));
   const bt=TL.reduce((a,x)=>!a||x.p>a.p?x:a,null), wt=TL.reduce((a,x)=>!a||x.p<a.p?x:a,null);
@@ -1001,6 +1062,120 @@ function famePage(){
   if($('#fmore')) $('#fmore').onclick=()=>{FS2.lim=1e6;famePage()};
   if($('#fyear')) $('#fyear').onchange=e=>{FS2.year=+e.target.value;famePage()};
   document.querySelectorAll('[data-med]').forEach(b=>b.onclick=()=>medDialog(b.dataset.med,FS2.comp));
+}
+const WRAP_YEAR=2026;   // the cards show 2026 only and stay up for sharing in January (Aleksandrs 21 Dec 2026)
+/* ---------------- year wrap-up (Aleksandrs 17-21 Dec 2026) ---------------- */
+const WTX={
+ en:{podT:'Tournament podiums',winsL:n=>n===1?'tournament win':'tournament wins',podL:n=>n===1?'podium finish':'podium finishes',pl:['1st','2nd','3rd'],wonT:'Won',more:n=>`and ${n} more`,btn:y=>`Your ${y} in pool`,yours:y=>`Your ${y}`,intro:'A year at the table, in numbers.',tap:'Tap to continue',
+  played:'You played',matches:'matches',racks:'racks',tours:'tournaments',days:n=>`on ${n} different days`,
+  won:'You won',ofm:n=>`of ${n} matches`,rackPct:p=>`and ${p}% of all racks`,
+  journey:'Your rating',from:(a,b)=>`from ${a} at the start of the year to ${b} now`,up:d=>`+${d} this year`,down:d=>`${d} this year`,flat:'Same as a year ago',
+  bestWin:'Best win of the year',chance:p=>`${p}% chance to win, and you did`,noUpset:'Strongest opponent you beat',
+  rival:'Your rival of the year',rivalSub:(n,w,l)=>`${n} matches, you lead ${w}:${l}`,rivalSubL:(n,w,l)=>`${n} matches, ${w}:${l}`,
+  bestT:'Best tournament',perf:p=>`performance ${p}`,
+  month:'Busiest month',mSub:n=>`${n} matches`,game:'Favourite game',gSub:n=>`${n} racks`,
+  sum:y=>`Your ${y} in one card`,close:'Close',again:'Watch again',lbl:'Year in pool',
+  months:['January','February','March','April','May','June','July','August','September','October','November','December']},
+ et:{podT:'Turniiride poodiumid',winsL:n=>n===1?'turniirivõit':'turniirivõitu',podL:n=>n===1?'poodiumikoht':'poodiumikohta',pl:['1. koht','2. koht','3. koht'],wonT:'Võitsid',more:n=>`ja veel ${n}`,btn:y=>`Sinu ${y}. aasta piljardis`,yours:y=>`Sinu ${y}`,intro:'Aasta piljardilaua taga numbrites.',tap:'Puuduta, et jätkata',
+  played:'Sa mängisid',matches:'mängu',racks:'partiid',tours:'turniiril',days:n=>`${n} erineval päeval`,
+  won:'Sa võitsid',ofm:n=>`võitu ${n} mängust`,rackPct:p=>`ja ${p}% kõigist partiidest`,
+  journey:'Sinu reiting',from:(a,b)=>`aasta alguse ${a} asemel nüüd ${b}`,up:d=>`+${d} sel aastal`,down:d=>`${d} sel aastal`,flat:'Sama mis aasta tagasi',
+  bestWin:'Aasta parim võit',chance:p=>`võiduvõimalus ${p}%, ja sa võitsid`,noUpset:'Tugevaim vastane, keda võitsid',
+  rival:'Aasta rivaal',rivalSub:(n,w,l)=>`${n} mängu, sinu kasuks ${w}:${l}`,rivalSubL:(n,w,l)=>`${n} mängu, ${w}:${l}`,
+  bestT:'Parim turniir',perf:p=>`tulemus ${p}`,
+  month:'Kõige tihedam kuu',mSub:n=>`${n} mängu`,game:'Lemmikmäng',gSub:n=>`${n} partiid`,
+  sum:y=>`Sinu ${y} ühel kaardil`,close:'Sulge',again:'Vaata uuesti',lbl:'Aasta piljardis',
+  months:['jaanuar','veebruar','märts','aprill','mai','juuni','juuli','august','september','oktoober','november','detsember']}};
+const wt=(k,...a)=>{const v=(WTX[LANG]||WTX.en)[k];return typeof v==='function'?v(...a):v};
+function wrapData(id){
+  const Y=WRAP_YEAR, lo=Y*10000, hi=Y*10000+1231;
+  const ms=(PM[id]||[]).filter(m=>m[0]>=lo&&m[0]<=hi); if(ms.length<10) return null;
+  const R=ms.map(m=>{const me=m[2]===id,o=me?m[3]:m[2],w=me?m[4]:m[5],l=me?m[5]:m[4],dw=me?m[7]:m[8],dl=me?m[8]:m[7],g=TO[m[1]].game,mi=monthIdx(m[0])-1;
+    return {m,o,w,l,dw,dl,g,or:(mi>=0?histIdx(o,mi):null)??(PL[o]?PL[o].r:null),mr:(mi>=0?histIdx(id,mi):null)??PL[id].r}});
+  const rk=R.filter(r=>r.g!=='14.1'), won=R.filter(r=>r.w>r.l).length;
+  const rw=rk.reduce((s,r)=>s+r.w,0), rl=rk.reduce((s,r)=>s+r.l,0);
+  // rating line: the end of last year, then every month of this year
+  const m0=D.months.indexOf((Y-1)+'-12'), line=[]; for(let i=Math.max(0,m0);i<D.months.length&&D.months[i]<=Y+'-12';i++){const v=histIdx(id,i); if(v!=null) line.push(v)}
+  const m1=D.months.indexOf(Y+'-12'), r0=(m0>=0?histIdx(id,m0):null)??line[0]??PL[id].r, r1=(m1>=0?histIdx(id,m1):null)??PL[id].r;   // rating at the end of the year
+  // best win: lowest chance among wins in races to 4+ (14.1 left out), else the strongest beaten opponent
+  let up=null; rk.filter(r=>r.w>r.l&&Math.round(r.w)>=4&&r.or!=null).forEach(r=>{const p=1/(1+Math.pow(2,(r.or-r.mr)/100)), ch=raceWin(p,Math.round(r.w)); if(!up||ch<up.ch) up={...r,ch}});
+  if(up&&up.ch>=0.5) up={...rk.filter(r=>r.w>r.l&&r.or!=null).reduce((a,r)=>!a||r.or>a.or?r:a,null),ch:null};
+  // rival: most matches against one opponent, races to 5+ only (same rule as the Stats rivalries)
+  const op={}; R.filter(r=>r.g!=='14.1'&&Math.max(r.dw,r.dl)>=5).forEach(r=>{const x=op[r.o]||(op[r.o]={o:r.o,n:0,w:0,k:0}); x.n++; x.k+=r.w+r.l; if(r.w>r.l)x.w++});
+  const riv=Object.values(op).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n||b.k-a.k)[0]||null;   // tie on matches: more racks played wins (Aleksandrs 17 Dec)
+  // best tournament by performance (15+ racks), same method as the profile box
+  const TT={}; rk.forEach(r=>{const x=TT[r.m[1]]||(TT[r.m[1]]={tid:r.m[1],w:0,l:0,dw:0,dl:0,g:[]}); x.w+=r.w;x.l+=r.l;x.dw+=r.dw;x.dl+=r.dl;x.g.push([r.or??r.mr,r.w+r.l])});
+  const tperf=x=>{const W=x.w||0.5,N=(x.w||0.5)+(x.l||0.5);let a=0,b=1600;for(let k=0;k<40;k++){const mid=(a+b)/2;const e=x.g.reduce((s,[ro,n])=>s+n/(1+Math.pow(2,(ro-mid)/100)),0)*N/(x.w+x.l);if(e<W)a=mid;else b=mid}return Math.round((a+b)/2)};
+  const bt=Object.values(TT).filter(x=>x.w+x.l>=15).map(x=>({...x,p:tperf(x)})).sort((a,b)=>b.p-a.p)[0]||null;
+  // podiums from bracket stages: final won = 1st, final lost = 2nd, semi final lost = 3rd (Aleksandrs 18 Dec 2026)
+  const isF=x=>/^(se - )?final( set \d+)?$/i.test(x||''), isS=x=>/^(se - )?semi ?finals?( set \d+)?$/i.test(x||'');
+  const PT={}; R.forEach(r=>{const st=D.stages[r.m[6]]; const x=PT[r.m[1]]||(PT[r.m[1]]={tid:r.m[1],d:r.m[0],fw:0,fl:0,sw:0,sl:0}); x.d=Math.max(x.d,r.m[0]);
+    if(isF(st)){if(r.w>r.l)x.fw++;else if(r.l>r.w)x.fl++} else if(isS(st)){if(r.w>r.l)x.sw++;else if(r.l>r.w)x.sl++}});
+  // brackets numbered "Round 1, 2, 3..." (Tournament Service, some CueScore): the last round with one match is the final, the one before with two matches the semi finals
+  if(!window.__TM){window.__TM={}; D.matches.forEach(m=>(__TM[m[1]]||(__TM[m[1]]=[])).push(m))}
+  const rn=x=>{const k=/^round (\d+)( - race to \d+)?$/i.exec(x||'');return k?+k[1]:0};
+  Object.values(PT).forEach(x=>{ if(x.fw||x.fl||x.sw||x.sl||!/^(cuescore|tournamentservice)$/.test(TO[x.tid].src)) return; const ms=__TM[x.tid]||[], c={}; let top=0;
+    ms.forEach(m=>{const k=rn(D.stages[m[6]]); if(k){c[k]=(c[k]||0)+1; top=Math.max(top,k)}}); if(!top||c[top]!==1||c[top-1]!==2||(c[top-2]||0)<4) return;   // full bracket shape only: big events keep just our players' matches
+    ms.forEach(m=>{const k=rn(D.stages[m[6]]); if(m[2]!==id&&m[3]!==id) return; const w=m[2]===id?m[4]>m[5]:m[5]>m[4], l=m[2]===id?m[5]>m[4]:m[4]>m[5];
+      if(k===top){if(w)x.fw++;else if(l)x.fl++} else if(k===top-1&&c[k]===2){if(w)x.sw++;else if(l)x.sl++}})});
+  const pods=Object.values(PT).map(x=>({...x,pl:(x.fw||x.fl)?(x.fw>x.fl?1:x.fl>x.fw?2:0):(x.sl&&!x.sw?3:0)})).filter(x=>x.pl).sort((a,b)=>a.pl-b.pl||b.d-a.d);
+  const mc=Array(12).fill(0); R.forEach(r=>mc[+String(r.m[0]).slice(4,6)-1]++); const bm=mc.indexOf(Math.max(...mc));
+  const gc={}; R.forEach(r=>{gc[r.g]=(gc[r.g]||0)+(r.g==='14.1'?0:r.w+r.l)}); const fg=Object.entries(gc).sort((a,b)=>b[1]-a[1])[0];
+  return {Y,n:R.length,won,rw:Math.round(rw),rl:Math.round(rl),racks:Math.round(rw+rl),tours:new Set(R.map(r=>r.m[1])).size,days:new Set(R.map(r=>r.m[0])).size,
+    r0:Math.round(r0),r1,line,up,riv,bt,mc,bm,fg,pods};
+}
+function wrapInit(id){
+  const W=wrapData(id), host=document.querySelector('.phead>div'); if(!W||!host) return;
+  const b=document.createElement('button'); b.type='button'; b.className='wrapbtn'; b.innerHTML=`<span class="wb8">8</span>${esc(wt('btn',W.Y))}`;
+  b.onclick=()=>wrapOpen(id,W); host.appendChild(b);
+}
+function wrapOpen(id,W){
+  const nm=esc(PL[id].first+' '+PL[id].last), pct=Math.round(100*W.won/W.n), rp=W.racks?Math.round(100*W.rw/W.racks):0, d=W.r1-W.r0;
+  const cnt=(v,cls='')=>`<span class="wcnt ${cls}" data-to="${v}">0</span>`;
+  const spark=()=>{const L=W.line.length>1?W.line:[W.r0,W.r1], mn=Math.min(...L)-15, mx=Math.max(...L)+15, w=300, h=120;
+    const pts=L.map((v,i)=>[i/(L.length-1)*w, h-(v-mn)/(mx-mn)*h]); const dd=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+    return `<svg class="wspark" viewBox="-6 -6 312 132" aria-hidden="true"><path d="${dd}" pathLength="1"/><circle cx="${pts.at(-1)[0]}" cy="${pts.at(-1)[1]}" r="6"/></svg>`};
+  const S=[];
+  S.push(`<div class="ws ws-cover"><div class="wball"><span>8</span></div><p class="wk">${nm}</p><h2 class="wyear">${W.Y}</h2><p class="wsub">${esc(wt('intro'))}</p><p class="wtap">${esc(wt('tap'))}</p></div>`);
+  S.push(`<div class="ws"><p class="wk">${esc(wt('played'))}</p><div class="wbig">${cnt(W.n)}</div><p class="wl">${esc(wt('matches'))}</p>
+    <div class="wrow"><div>${cnt(W.racks,'wmid')}<span>${esc(wt('racks'))}</span></div><div>${cnt(W.tours,'wmid')}<span>${esc(wt('tours'))}</span></div></div><p class="wsub">${esc(wt('days',W.days))}</p></div>`);
+  S.push(`<div class="ws"><p class="wk">${esc(wt('won'))}</p><div class="wring" style="--p:${pct}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="wrv" cx="60" cy="60" r="52" pathLength="100"/></svg><div><span class="wcnt wmid" data-to="${pct}">0</span><b>%</b></div></div>
+    <p class="wl">${W.won} ${esc(wt('ofm',W.n))}</p><p class="wsub">${esc(wt('rackPct',rp))}</p></div>`);
+  S.push(`<div class="ws"><p class="wk">${esc(wt('journey'))}</p><div class="wbig">${cnt(W.r1)}</div>${spark()}<p class="wdelta ${d>0?'up':d<0?'dn':''}">${esc(d>0?wt('up',d):d<0?wt('down',d):wt('flat'))}</p><p class="wsub">${esc(wt('from',W.r0,W.r1))}</p></div>`);
+  if(W.up&&W.up.o!=null){const u=W.up; S.push(`<div class="ws"><p class="wk">${esc(wt(u.ch!=null?'bestWin':'noUpset'))}</p>${u.ch!=null?`<div class="wbig wacc">${u.ch<0.01?'&lt;1':Math.round(u.ch*100)}%</div><p class="wsub">${esc(wt('chance',u.ch<0.01?'<1':Math.round(u.ch*100)))}</p>`:''}
+    <div class="wcard"><span class="wsc">${u.dw}:${u.dl}</span><span>${esc(pname(u.o))} <em>${u.or}</em></span><small>${esc(TO[u.m[1]].name)} · ${fmtD(u.m[0])}</small></div></div>`)}
+  if(W.riv){const r=W.riv,l=r.n-r.w; S.push(`<div class="ws"><p class="wk">${esc(wt('rival'))}</p><h2 class="wname">${esc(pname(r.o))}</h2><p class="wl">${esc(r.w>l?wt('rivalSub',r.n,r.w,l):wt('rivalSubL',r.n,r.w,l))}</p>
+    <div class="wdots">${Array.from({length:Math.min(r.n,24)},(_,i)=>`<i class="${i<Math.round(r.w*Math.min(r.n,24)/r.n)?'w':''}" style="--i:${i}"></i>`).join('')}</div></div>`)}
+  if(W.bt) S.push(`<div class="ws"><p class="wk">${esc(wt('bestT'))}</p><h2 class="wname">${esc(TO[W.bt.tid].name)}</h2><div class="wbig wacc">${cnt(W.bt.p)}</div><p class="wsub">${esc(wt('perf',W.bt.p))} · ${W.bt.dw}:${W.bt.dl}</p></div>`);
+  if(W.pods.length){const c=[1,2,3].map(k=>W.pods.filter(x=>x.pl===k).length), wins=W.pods.filter(x=>x.pl===1), big=c[0]||W.pods.length;
+    S.push(`<div class="ws"><p class="wk">${esc(wt('podT'))}</p><div class="wbig wacc">${cnt(big)}</div><p class="wl">${esc(c[0]?wt('winsL',c[0]):wt('podL',W.pods.length))}</p>
+    <div class="wmed">${c.map((n,k)=>`<span class="wm wm${k+1}" style="--i:${k}"><i>${k+1}</i><b>${n}</b><small>${esc(wt('pl')[k])}</small></span>`).join('')}</div>
+    ${wins.length?`<p class="wsub">${esc(wt('wonT'))}:</p><ul class="wwon">${wins.slice(0,3).map(x=>`<li>${esc(TO[x.tid].name)}</li>`).join('')}${wins.length>3?`<li class="wmore">${esc(wt('more',wins.length-3))}</li>`:''}</ul>`:''}</div>`)}
+  const mx=Math.max(...W.mc)||1;
+  S.push(`<div class="ws"><p class="wk">${esc(wt('month'))}</p><h2 class="wname">${esc(wt('months')[W.bm])}</h2><p class="wl">${esc(wt('mSub',W.mc[W.bm]))}</p>
+    <div class="wbars">${W.mc.map((v,i)=>`<i class="${i===W.bm?'on':''}" style="--h:${Math.max(3,Math.round(100*v/mx))}%;--i:${i}"></i>`).join('')}</div>
+    ${W.fg?`<p class="wsub">${esc(wt('game'))}: <b>${esc(W.fg[0])}</b> · ${esc(wt('gSub',W.fg[1]))}</p>`:''}</div>`);
+  S.push(`<div class="ws ws-sum"><p class="wk">${esc(wt('sum',W.Y))}</p><h2 class="wname">${nm}</h2>
+    <div class="wgrid"><div><b>${num(W.n)}</b><span>${esc(wt('matches'))}</span></div><div><b>${pct}%</b><span>${esc(wt('won')).toLowerCase()}</span></div><div><b>${num(W.racks)}</b><span>${esc(wt('racks'))}</span></div><div><b>${W.r1}</b><span>${esc(d>0?wt('up',d):d<0?wt('down',d):wt('flat'))}</span></div>
+    ${W.pods.length?`<div><b>${W.pods.filter(x=>x.pl===1).length}</b><span>${esc(wt('winsL',W.pods.filter(x=>x.pl===1).length))}</span></div><div><b>${W.pods.length}</b><span>${esc(wt('podL',W.pods.length))}</span></div>`:''}${W.riv?`<div class="w2"><b>${esc(pname(W.riv.o))}</b><span>${esc(wt('rival'))}</span></div>`:''}${W.bt?`<div class="w2"><b>${esc(TO[W.bt.tid].name)}</b><span>${esc(wt('bestT'))}</span></div>`:''}</div>
+    <p class="wbrand">ee.poolrating.eu</p><div class="wacts"><button type="button" class="wagain">${esc(wt('again'))}</button><button type="button" class="wclose2">${esc(wt('close'))}</button></div></div>`);
+  const dlg=document.createElement('div'); dlg.className='ywrap'; dlg.setAttribute('role','dialog'); dlg.setAttribute('aria-modal','true'); dlg.setAttribute('aria-label',wt('lbl'));
+  dlg.innerHTML=`<div class="wbarbox">${S.map(()=>'<i><b></b></i>').join('')}</div><button type="button" class="wx" aria-label="${esc(wt('close'))}">×</button><div class="wstage">${S.join('')}</div>`;
+  document.body.appendChild(dlg); document.body.style.overflow='hidden';
+  const slides=[...dlg.querySelectorAll('.ws')], bars=[...dlg.querySelectorAll('.wbarbox b')], DUR=6000, RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=-1, timer=null, raf=null;
+  const countUp=el=>{const to=+el.dataset.to; if(RM){el.textContent=num(to);return} const t0=performance.now(), T=1100;
+    const f=now=>{const k=Math.min(1,(now-t0)/T), e=1-Math.pow(1-k,3); el.textContent=num(Math.round(to*e)); if(k<1&&el.isConnected) requestAnimationFrame(f)}; requestAnimationFrame(f)};
+  const show=i=>{ if(i<0) i=0; if(i>=slides.length){close();return}
+    cur=i; slides.forEach((s,k)=>s.classList.toggle('on',k===i)); bars.forEach((b,k)=>{b.style.transition='none';b.style.width=k<i?'100%':'0%'});
+    slides[i].querySelectorAll('.wcnt').forEach(countUp);
+    clearTimeout(timer); if(i<slides.length-1){ requestAnimationFrame(()=>requestAnimationFrame(()=>{bars[i].style.transition=`width ${DUR}ms linear`;bars[i].style.width='100%'})); timer=setTimeout(()=>show(i+1),DUR)} else bars[i].style.width='100%'};
+  const close=()=>{clearTimeout(timer); dlg.remove(); document.body.style.overflow=''; removeEventListener('keydown',key); document.querySelector('.wrapbtn')?.focus()};
+  const key=e=>{if(e.key==='Escape')close(); else if(e.key==='ArrowRight'||e.key===' ')show(cur+1); else if(e.key==='ArrowLeft')show(cur-1)};
+  addEventListener('keydown',key);
+  dlg.querySelector('.wx').onclick=close; dlg.querySelector('.wclose2').onclick=close; dlg.querySelector('.wagain').onclick=e=>{e.stopPropagation();show(0)};
+  dlg.querySelector('.wstage').addEventListener('click',e=>{if(e.target.closest('button,a'))return; const r=dlg.getBoundingClientRect(); show(e.clientX<r.left+r.width*0.3?cur-1:cur+1)});
+  show(0); dlg.querySelector('.wx').focus();
 }
 /* ---------------- upsets ---------------- */
 // handicap calculator (replaces the race-to-7 chance; Aleksandrs 2 Dec 2026): race to N, and each player's handicap = racks he
