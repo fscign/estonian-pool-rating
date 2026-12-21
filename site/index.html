@@ -1100,9 +1100,11 @@ function wrapData(id){
   // rating line: the end of last year, then every month of this year
   const m0=D.months.indexOf((Y-1)+'-12'), line=[]; for(let i=Math.max(0,m0);i<D.months.length&&D.months[i]<=Y+'-12';i++){const v=histIdx(id,i); if(v!=null) line.push(v)}
   const r0=(m0>=0?histIdx(id,m0):null)??line[0]??PL[id].r, r1=(m1>=0?histIdx(id,m1):null)??PL[id].r;   // rating at the end of the year
-  // best win: lowest chance among wins in races to 4+ (14.1 left out), else the strongest beaten opponent
-  let up=null; rk.filter(r=>r.w>r.l&&Math.round(r.w)>=4&&r.or!=null).forEach(r=>{const p=1/(1+Math.pow(2,(r.or-r.mr)/100)), ch=raceWin(p,Math.round(r.w)); if(!up||ch<up.ch) up={...r,ch}});
-  if(up&&up.ch>=0.5) up={...rk.filter(r=>r.w>r.l&&r.or!=null).reduce((a,r)=>!a||r.or>a.or?r:a,null),ch:null};
+  // best win: lowest chance among wins in races to 4+ in 8/9/10-ball, or straight pool (14.1) to 75 points or more (Aleksandrs 22 Dec 2026);
+  // a 14.1 race counts as points / 14 racks. If no such win had under 50%, the strongest beaten opponent among them.
+  const bw=R.filter(r=>r.w>r.l&&r.or!=null&&(r.g==='14.1'?r.dw>=75:Math.round(r.w)>=4)), race=r=>r.g==='14.1'?Math.round(r.dw/14):Math.round(r.w);
+  let up=null; bw.forEach(r=>{const p=1/(1+Math.pow(2,(r.or-r.mr)/100)), ch=raceWin(p,race(r)); if(!up||ch<up.ch) up={...r,ch}});
+  if(up&&up.ch>=0.5) up={...bw.reduce((a,r)=>!a||r.or>a.or?r:a,null),ch:null};
   // rival: most matches against one opponent, races to 5+ only (same rule as the Stats rivalries)
   const op={}; R.filter(r=>r.g!=='14.1'&&Math.max(r.dw,r.dl)>=5).forEach(r=>{const x=op[r.o]||(op[r.o]={o:r.o,n:0,w:0,k:0}); x.n++; x.k+=r.w+r.l; if(r.w>r.l)x.w++});
   // tournaments played, different opponents and longest win streak, no ranking place (Aleksandrs 21 Dec 2026)
