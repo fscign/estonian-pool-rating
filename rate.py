@@ -257,6 +257,8 @@ def line_up(g, gm):
     out.append(0.0)
     return out
 CORR = {g: line_up(g, gm) for g, gm in HGROUPS.items()}
+# the current month is today's rating itself, so charts and year cards end at the number shown in the ranking
+snap[-1] = (snap[-1][0], r.copy()) + snap[-1][2:]
 HIST_FROM = '2012-03'   # before this there are too few players to line the months up
 rows = 0
 for k, (mon, rrm, rec, corrs, nrefs) in enumerate(snap):
@@ -267,6 +269,8 @@ for k, (mon, rrm, rec, corrs, nrefs) in enumerate(snap):
             db.execute('INSERT INTO rating_history VALUES(?,?,?)', (pids[i], mon, round(float(rrm[i] + corr + offset))))
             rows += 1
     if mon.endswith('-12') or k == len(snap) - 1: print('history', mon, 'drift correction', {g: round(CORR[g][k], 1) for g in HGROUPS}, 'reference players', nrefs)
+_off = db.execute('SELECT COUNT(*) FROM rating_history h JOIN ratings t ON t.player_id=h.player_id WHERE h.month=? AND ABS(h.rating-t.rating)>1.01', (snap[-1][0],)).fetchone()[0]
+if _off: raise SystemExit(f'history check failed: {_off} players whose current month differs from their rating')   # stops the update, the old data stays live
 db.commit()
 print('history rows', rows)
 for row in db.execute('SELECT r.rank, p.first_name||" "||p.last_name, r.rating, r.racks, r.last_played FROM ratings r JOIN players p ON p.id=r.player_id WHERE r.last_played>=date("now","-1 year") AND r.racks>=150 ORDER BY r.rating DESC LIMIT 30'):
