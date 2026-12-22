@@ -2531,6 +2531,13 @@
    "stage": "late",
    "note": "Kristofers Darbi / Kristafors Darbi (EPBF): same person (Aleksandrs, 21 Dec 2026)",
    "date": "2026-12-21"
+  },
+  {
+   "keep": "5099",
+   "merge": "16482610",
+   "stage": "late",
+   "note": "Rodions Judins / Rodion Judin (CueScore, Ukrainian flag; BPL, Bārtuļa kauss, LEGENDS Riga): same person, merged on the old Latvian site too (22 Dec 2026)",
+   "date": "2026-12-22"
   }
  ],
  "cs_links": {
