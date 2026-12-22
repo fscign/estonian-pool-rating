@@ -28,6 +28,9 @@ NR = np.where(S141, 0.0, WA + WB)
 BALTIC = ('LAT', 'EST', 'LIT')
 LV = np.array([p[4] == 'LAT' for p in pl])
 SH = np.array([bool(p[3]) for p in pl])   # shown (Estonian) players
+# history line-up uses all Baltic players, not only this site's shown ones, so the Latvian and Estonian sites have the same
+# monthly history (ratings at the time of a match) and not only the same current rating (22 Dec 2026)
+BREF = np.array([p[4] in BALTIC for p in pl])
 # Newcomer pull per country (22 Nov 2026): every other country has its own group average, so weak Latvian club players are not
 # pulled towards the average of all foreigners (EPBF / Matchroom pros, Finns ...), which lifted the whole Latvian pool by about 60.
 _n = collections.Counter(p[4] or '?' for p in pl if p[4] not in BALTIC)
@@ -198,7 +201,7 @@ while (y, mth) <= (TODAY.year, TODAY.month):
     started |= (np.bincount(A[recent], nr, N) + np.bincount(B[recent], nr, N)) >= MIN_RACKS
     rec &= started
     cnt = np.bincount(A[sel], None, N) + np.bincount(B[sel], None, N)
-    ref = SH & (last_ord <= end.toordinal()) & (cnt >= 20) & (last_ord >= 0)
+    ref = BREF & (last_ord <= end.toordinal()) & (cnt >= 20) & (last_ord >= 0)
     corr = float(np.median(r[ref] - rr[ref])) if ref.sum() >= 15 else None
     snap.append((f'{y}-{mth:02d}', rr.copy(), rec, corr, int(ref.sum())))
     y, mth = (y + 1, 1) if mth == 12 else (y, mth + 1)
