@@ -1301,17 +1301,19 @@ function potm(days,minR=50){
       const x=P[p]||(P[p]={id:p,w:0,l:0,rw:0,rl:0,g:[]}); x.w+=w; x.l+=l; x.g.push([ro,w+l]); if(!st){x.rw+=w; x.rl+=l} });
   }
   return Object.values(P).filter(x=>x.rw+x.rl>=minR&&x.w>0&&x.l>0).map(x=>{let lo=0,hi=1400;for(let k=0;k<40;k++){const mid=(lo+hi)/2;const e=x.g.reduce((s,[ro,n])=>s+n/(1+Math.pow(2,(ro-mid)/100)),0);if(e<x.w)lo=mid;else hi=mid}
-    const h=histAt(x.id,1); return {...x,perf:Math.round((lo+hi)/2),before:h??PL[x.id].r}}).sort((a,b)=>b.perf-a.perf).slice(0,5);
+    const h=histAt(x.id,1); return {...x,perf:Math.round((lo+hi)/2),before:h??PL[x.id].r}}).sort((a,b)=>b.perf-a.perf);   // all who qualify; the card shows the top 5
 }
 function drawUpsets(){
   const nm=id=>PL[id]&&PL[id].lv?plink(id):`<span>${esc(pname(id))}</span>${cc(PL[id]?PL[id].cc:'')}`;
   const pc=x=>x.ch<0.01?'<1':Math.round(x.ch*100);
   const sn=id=>PL[id]&&PL[id].lv?`<a class="pname" href="#p${id}">${esc(pname(id))}</a>`:`<span>${esc(pname(id))}</span>${cc(PL[id]?PL[id].cc:'')}`;   // full names: brothers play (Aleksandrs 23 Nov 2026)
   const card=(title,sub,L)=>`<div class="tablebox"><h3>${title}</h3><p class="note" style="margin:0 12px 6px">${sub}</p>${L.length?`<table class="ups"><thead><tr><th class="num">#</th><th>${t('thWinner')}</th><th>${t('thLoser')}</th><th class="num">${t('thScore')}</th><th class="num">${t('thChance')}</th></tr></thead><tbody>${L.slice(0,5).map((y,i)=>`<tr><td class="num rank">${i+1}</td><td>${sn(y.w)} <span class="muted">${y.rw}</span></td><td>${sn(y.l)} <span class="muted">${y.rl}</span></td><td class="num">${y.sw}:${y.sl}</td><td class="num rt">${pc(y)}%</td></tr>`).join('')}</tbody></table>`:`<div class="empty">${t('upNone')}</div>`}</div>`;
-  // recent upsets: 30 days, or 60 / 90 when there are fewer than 5; players of the month: 50 racks, or 40 / 30 when fewer than 5 qualify (Aleksandrs 22 Dec 2026)
+  // recent upsets: 30 days, or 60 / 90 when there are fewer than 5; players of the month: see below (Aleksandrs 22 Dec 2026)
   let upD=30, ups=upsets(30); for(const dd of [60,90]){ if(ups.length>=5) break; upD=dd; ups=upsets(dd) }
   $('#mv0').innerHTML=card(t('upMonth'),t('upMonthS',upD),ups)
-  let pmR=50, pm=potm(30,50); for(const rr of [40,30]){ if(pm.length>=5) break; pmR=rr; pm=potm(30,rr) }
+  // at least 10 players must qualify, so the top 5 is a real choice: 50 racks, then 45, 40 ... down to 20 (Aleksandrs 22 Dec 2026)
+  let pmR=50, pm=potm(30,50); for(const rr of [45,40,35,30,25,20]){ if(pm.length>=10) break; pmR=rr; pm=potm(30,rr) }
+  pm=pm.slice(0,5);
   $('#mv0').innerHTML+=`<div class="tablebox"><h3>${t('potm')}</h3><p class="note" style="margin:0 12px 6px">${t('potmS',pmR)}</p>${pm.length?`<table><thead><tr><th class="num">#</th><th>${t('thPlayer')}</th><th class="num">${t('thPerf')}</th><th class="num">+/−</th><th class="num">${t('thRacks')}</th></tr></thead><tbody>${pm.map((x,i)=>{const dd=x.perf-x.before;return `<tr><td class="num rank">${i+1}</td><td>${plink(x.id)}</td><td class="num rt">${x.perf}</td><td class="num ${dd>=0?'up':'down'}">${dd>=0?'+':'−'}${Math.abs(dd)}</td><td class="num muted">${x.rw}–${x.rl}</td></tr>`}).join('')}</tbody></table>`:`<div class="empty">–</div>`}</div>`;
 }
 function formPage(){
