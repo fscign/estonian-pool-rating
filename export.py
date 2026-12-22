@@ -47,7 +47,7 @@ hist = collections.defaultdict(dict)
 months = sorted({m for (m,) in db.execute('SELECT DISTINCT month FROM rating_history')})
 mi = {m: i for i, m in enumerate(months)}
 for pid, m, r in db.execute('SELECT player_id, month, rating FROM rating_history'):
-    if pid in SHOWN: hist[pid][mi[m]] = int(r)
+    if pid in need: hist[pid][mi[m]] = int(r)   # all exported players, also opponents: upsets, players of the month and best wins need their rating at the time (22 Dec 2026)
 H = {}
 for pid, d in hist.items():
     lo, hi = min(d), max(d)

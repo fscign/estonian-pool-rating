@@ -1275,11 +1275,15 @@ const UPSET_SKIP=new Set([
 function upsets(days){
   const cut=+new Date(GENd.getTime()-days*864e5).toISOString().slice(0,10).replace(/-/g,''), out=[];
   const rk={}; for(const m of D.matches){ if(m[0]>cut) continue; if(m[0]<=cut-20000) break; if(TO[m[1]].game==='14.1') continue; rk[m[2]]=(rk[m[2]]||0)+m[4]+m[5]; rk[m[3]]=(rk[m[3]]||0)+m[4]+m[5] }   // racks in the 2 years before the period
+  // established = 200+ racks before the period. The data holds only the matches of players shown on this site, so a foreign
+  // opponent's racks come from his total (all his matches anywhere) minus the racks of this period (22 Dec 2026)
+  const pr={}; for(const m of D.matches){ if(m[0]<=cut) break; if(TO[m[1]].game==='14.1') continue; pr[m[2]]=(pr[m[2]]||0)+m[4]+m[5]; pr[m[3]]=(pr[m[3]]||0)+m[4]+m[5] }
+  const est=x=>(rk[x]||0)>=200||(PL[x]&&!PL[x].lv&&(PL[x].racks||0)-(pr[x]||0)>=200);
   for(const m of D.matches){ if(m[0]<=cut) break;   // matches are sorted newest first
     const [d,tid,a,b,sa,sb]=m; if(sa===sb||(TO[tid].game==='14.1'?Math.max(m[7],m[8])<75:Math.max(sa,sb)<4)||UPSET_SKIP.has(`${d}:${tid}:${a}:${b}`)) continue;   // races to 4+, 14.1 to 75+
     const [w,l,sw,sl,dsw,dsl]=sa>sb?[a,b,sa,sb,m[7],m[8]]:[b,a,sb,sa,m[8],m[7]];
     if(!((PL[w]&&PL[w].lv)||(PL[l]&&PL[l].lv))) continue;
-    if((rk[w]||0)<200||(rk[l]||0)<200) continue;   // both players established
+    if(!est(w)||!est(l)) continue;   // both players established
     const s=String(d), mi=D.months.indexOf(s.slice(0,4)+'-'+s.slice(4,6))-1; if(mi<0) continue;
     const rw=histIdx(w,mi), rl=histIdx(l,mi); if(rw==null||rl==null) continue;
     const n=Math.round(sw), p=1/(1+Math.pow(2,(rl-rw)/100)); if(raceWin(p,n)>0.35) continue;   // only real underdogs
