@@ -31,6 +31,8 @@ SH = np.array([bool(p[3]) for p in pl])   # shown (Estonian) players
 # history line-up uses all Baltic players, not only this site's shown ones, so the Latvian and Estonian sites have the same
 # monthly history (ratings at the time of a match) and not only the same current rating (22 Dec 2026)
 BREF = np.array([p[4] in BALTIC for p in pl])
+_cc_ = np.array([p[4] for p in pl])
+HGROUPS = {'LAT': _cc_ == 'LAT', 'EST': _cc_ == 'EST', 'LIT': _cc_ == 'LIT', 'other': ~BREF}   # history line-up groups (22 Dec 2026)
 # Newcomer pull per country (22 Nov 2026): every other country has its own group average, so weak Latvian club players are not
 # pulled towards the average of all foreigners (EPBF / Matchroom pros, Finns ...), which lifted the whole Latvian pool by about 60.
 _n = collections.Counter(p[4] or '?' for p in pl if p[4] not in BALTIC)
@@ -201,66 +203,70 @@ while (y, mth) <= (TODAY.year, TODAY.month):
     started |= (np.bincount(A[recent], nr, N) + np.bincount(B[recent], nr, N)) >= MIN_RACKS
     rec &= started
     cnt = np.bincount(A[sel], None, N) + np.bincount(B[sel], None, N)
-    ref = BREF & (last_ord <= end.toordinal()) & (cnt >= 20) & (last_ord >= 0)
-    corr = float(np.median(r[ref] - rr[ref])) if ref.sum() >= 15 else None
-    snap.append((f'{y}-{mth:02d}', rr.copy(), rec, corr, int(ref.sum())))
+    # history line-up per country group (22 Dec 2026): Latvians are lined up on Latvian players who stopped playing, Estonians on
+    # Estonians, Lithuanians on Lithuanians, everyone else on all Baltic players. The same on both sites (it does not depend on who
+    # is shown), and each country keeps the history it had on its own site before the joint calculation.
+    corrs = {}; nrefs = {}
+    for g, gm in HGROUPS.items():
+        ref = gm & (last_ord <= end.toordinal()) & (cnt >= 20) & (last_ord >= 0)
+        corrs[g] = float(np.median(r[ref] - rr[ref])) if ref.sum() >= 15 else None; nrefs[g] = int(ref.sum())
+    snap.append((f'{y}-{mth:02d}', rr.copy(), rec, corrs, nrefs))
     y, mth = (y + 1, 1) if mth == 12 else (y, mth + 1)
-# months with too few reference players take the correction of the nearest month that has one
-known = [k for k, s_ in enumerate(snap) if s_[3] is not None]
-# remove one-month jumps in the correction (compare with the centred 7-month median): with few reference players one month can jump by 10 points,
-# which would show as a fake spike in everybody's history
-_raw = {k: snap[k][3] for k in known}
-for n, k in enumerate(known):
-    # a spike is a month that sits above (or below) BOTH neighbouring months by more than 3 points; a steady trend is left alone
-    # (23 Nov 2026: comparing with a 7-month median also 'corrected' the steady trend of recent months, and the current month)
-    if n == 0 or n == len(known) - 1: continue
-    a, b, c = _raw[known[n - 1]], _raw[k], _raw[known[n + 1]]
-    if (b - a) * (b - c) > 0 and abs(b - (a + c) / 2) > 3: snap[k] = snap[k][:3] + ((a + c) / 2,) + snap[k][4:]
-# months with too few reference players (the first years): chain them to the neighbouring month instead of copying its correction.
-# Players with a rating in both months should, on average (median), keep their rating from one month to the next.
-# Copying the correction gave a jump of about 470 points in Sept 2012 once the FargoRate blend was on (Aleksandrs 1 Dec 2026).
-def _chain(k, j):
-    both = snap[k][2] & snap[j][2]
-    if both.sum() < 5: return snap[j][3]
-    return snap[j][3] + float(np.median(snap[j][1][both] - snap[k][1][both]))
-if known:
-    for k in range(known[0] - 1, -1, -1): snap[k] = snap[k][:3] + (_chain(k, k + 1),) + snap[k][4:]
-    for k in range(known[-1] + 1, len(snap)):
-        if snap[k][3] is None: snap[k] = snap[k][:3] + (_chain(k, k - 1),) + snap[k][4:]
-# the current month is today's rating itself, so the chart always ends at the number shown on the player page
-snap[-1] = (snap[-1][0], r.copy(), snap[-1][2], 0.0, snap[-1][4])
-# Line every month up with the next one, from today backwards: players who did not play in the next month should, on average
-# (median), keep their rating. Months whose correction was computed from only a few reference players otherwise moved the whole
-# field up and down together (Aug 2021: everyone +38, then -18; Aleksandrs 2 Dec 2026).
-for k in range(len(snap)):
-    if snap[k][3] is None: snap[k] = snap[k][:3] + ((snap[min(known, key=lambda q: abs(q - k))][3] if known else 0.0),) + snap[k][4:]
 def _mend(mon):
     yy, mm = int(mon[:4]), int(mon[5:])
     return (datetime.date(yy + (mm == 12), mm % 12 + 1, 1) - datetime.timedelta(days=1)).toordinal()
-_ref_corr = [x[3] for x in snap]   # long-term level from the reference players (kept, see below)
-for k in range(len(snap) - 2, -1, -1):
-    m0, r0, rec0, c0, n0 = snap[k]; m1, r1, rec1, c1, n1 = snap[k + 1]
-    lo, hi = _mend(m0), min(_mend(m1), TODAY.toordinal())
-    played = np.zeros(N, bool); w = (dates > lo) & (dates <= hi); played[A[w]] = True; played[B[w]] = True
-    idle = rec0 & rec1 & ~played
-    if idle.sum() >= 8:
-        c0 = float(np.median((r1[idle] + c1) - r0[idle]))
-    snap[k] = (m0, r0, rec0, c0, n0)
-# The month-to-month chain keeps short-term steps right but can slowly drift over many years; keep the long-term level of the
-# reference-player correction: add the difference between the two, smoothed over 2 years (25 months, median).
-_diff = [a - x[3] for a, x in zip(_ref_corr, snap)]
-for k in range(len(snap) - 1):
-    w = _diff[max(0, k - 12):k + 13]
-    snap[k] = snap[k][:3] + (snap[k][3] + float(np.median(w)),) + snap[k][4:]
+def line_up(g, gm):
+    """the month-by-month correction for one group (the steps below were written for one group and are unchanged)"""
+    S = [(m_, r_, rec_ & gm, c_[g], n_[g]) for (m_, r_, rec_, c_, n_) in snap]
+    known = [k for k, s_ in enumerate(S) if s_[3] is not None]
+    if not known: return [0.0] * len(S)
+    # remove one-month jumps in the correction: a month above (or below) BOTH neighbours by more than 3 points
+    _raw = {k: S[k][3] for k in known}
+    for n, k in enumerate(known):
+        if n == 0 or n == len(known) - 1: continue
+        a, b, c = _raw[known[n - 1]], _raw[k], _raw[known[n + 1]]
+        if (b - a) * (b - c) > 0 and abs(b - (a + c) / 2) > 3: S[k] = S[k][:3] + ((a + c) / 2,) + S[k][4:]
+    # months with too few reference players: chain them to the neighbouring month (players in both months keep their rating, median)
+    def _chain(k, j):
+        both = S[k][2] & S[j][2]
+        if both.sum() < 5: return S[j][3]
+        return S[j][3] + float(np.median(S[j][1][both] - S[k][1][both]))
+    for k in range(known[0] - 1, -1, -1): S[k] = S[k][:3] + (_chain(k, k + 1),) + S[k][4:]
+    for k in range(known[-1] + 1, len(S)):
+        if S[k][3] is None: S[k] = S[k][:3] + (_chain(k, k - 1),) + S[k][4:]
+    # the current month is today's rating itself
+    S[-1] = (S[-1][0], r.copy(), S[-1][2], 0.0, S[-1][4])
+    for k in range(len(S)):
+        if S[k][3] is None: S[k] = S[k][:3] + (S[min(known, key=lambda q: abs(q - k))][3],) + S[k][4:]
+    _ref_corr = [x[3] for x in S]
+    # line every month up with the next one, from today backwards: players who did not play in the next month keep their rating (median)
+    for k in range(len(S) - 2, -1, -1):
+        m0, r0, rec0, c0, n0 = S[k]; m1, r1, rec1, c1, n1 = S[k + 1]
+        lo, hi = _mend(m0), min(_mend(m1), TODAY.toordinal())
+        played = np.zeros(N, bool); w = (dates > lo) & (dates <= hi); played[A[w]] = True; played[B[w]] = True
+        idle = rec0 & rec1 & ~played
+        if idle.sum() >= 8:
+            c0 = float(np.median((r1[idle] + c1) - r0[idle]))
+        S[k] = (m0, r0, rec0, c0, n0)
+    # keep the long-term level of the reference-player correction (difference smoothed over 2 years, median)
+    _diff = [a - x[3] for a, x in zip(_ref_corr, S)]
+    out = []
+    for k in range(len(S) - 1):
+        w = _diff[max(0, k - 12):k + 13]
+        out.append(S[k][3] + float(np.median(w)))
+    out.append(0.0)
+    return out
+CORR = {g: line_up(g, gm) for g, gm in HGROUPS.items()}
 HIST_FROM = '2012-03'   # before this there are too few players to line the months up
 rows = 0
-for k, (mon, rrm, rec, corr, nref) in enumerate(snap):
+for k, (mon, rrm, rec, corrs, nrefs) in enumerate(snap):
     if mon < HIST_FROM: continue
-    if corr is None: corr = snap[min(known, key=lambda q: abs(q - k))][3] if known else 0.0
-    for i in np.where(rec)[0]:
-        db.execute('INSERT INTO rating_history VALUES(?,?,?)', (pids[i], mon, round(float(rrm[i] + corr + offset))))
-        rows += 1
-    if mon.endswith('-12') or k == len(snap) - 1: print('history', mon, 'drift correction', round(corr, 1), 'reference players', nref)
+    for g, gm in HGROUPS.items():
+        corr = CORR[g][k]
+        for i in np.where(rec & gm)[0]:
+            db.execute('INSERT INTO rating_history VALUES(?,?,?)', (pids[i], mon, round(float(rrm[i] + corr + offset))))
+            rows += 1
+    if mon.endswith('-12') or k == len(snap) - 1: print('history', mon, 'drift correction', {g: round(CORR[g][k], 1) for g in HGROUPS}, 'reference players', nrefs)
 db.commit()
 print('history rows', rows)
 for row in db.execute('SELECT r.rank, p.first_name||" "||p.last_name, r.rating, r.racks, r.last_played FROM ratings r JOIN players p ON p.id=r.player_id WHERE r.last_played>=date("now","-1 year") AND r.racks>=150 ORDER BY r.rating DESC LIMIT 30'):
