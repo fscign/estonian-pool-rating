@@ -11,5 +11,5 @@ for f in $FILES; do
 done
 curl -fsSL --retry 3 -o data/digitalpool_search.json "https://raw.githubusercontent.com/fscign/pool-data/main/data/digitalpool_search.json" || echo "digitalpool_search.json: NOT downloaded"
 # Shared score and event rules (one copy for every rating)
-curl -fsSL --retry 3 -o data/score_rules.py.new "https://raw.githubusercontent.com/fscign/pool-data/main/rules/score_rules.py" && mv data/score_rules.py.new data/score_rules.py || echo "score_rules.py: NOT downloaded"
+curl -fsSL --retry 8 -o data/score_rules.py.new "https://raw.githubusercontent.com/fscign/pool-data/main/rules/score_rules.py" && mv data/score_rules.py.new data/score_rules.py || echo "score_rules.py: NOT downloaded"
 gh release download data -R fscign/pool-data -p 'status_*' -D status --clobber 2>/dev/null || echo "status files not downloaded"
