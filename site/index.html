@@ -1117,7 +1117,7 @@ function wrapData(id){
   const op={}; R.filter(r=>r.g!=='14.1'&&Math.max(r.dw,r.dl)>=5).forEach(r=>{const x=op[r.o]||(op[r.o]={o:r.o,n:0,w:0,k:0}); x.n++; x.k+=r.w+r.l; if(r.w>r.l)x.w++});
   // tournaments played, different opponents and longest win streak, no ranking place (Aleksandrs 21 Dec 2026)
   const nT=new Set(R.map(x=>x.m[1])).size;
-  let strk=0; {let c=0; R.slice().sort((a,b)=>a.m[0]-b.m[0]).forEach(x=>{c=x.w>x.l?c+1:0; if(c>strk)strk=c})}
+  let strk=0; {let c=0; R.slice().reverse().forEach(x=>{c=x.w>x.l?c+1:0; if(c>strk)strk=c})}
   const nOpp=new Set(R.map(x=>x.o)).size;
   const riv=Object.values(op).filter(x=>x.n>=2).sort((a,b)=>b.n-a.n||b.k-a.k)[0]||null;   // tie on matches: more racks played wins (Aleksandrs 17 Dec)
   // best tournament by performance (15+ racks), same method as the profile box
